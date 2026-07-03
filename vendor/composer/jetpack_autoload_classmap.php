@@ -7,143 +7,143 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'AcrossAI_Abilities_Manager\\Admin\\Main' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/admin/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\LibraryMenu' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/admin/Partials/LibraryMenu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\Menu' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/admin/Partials/Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\SettingsMenu' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/admin/Partials/SettingsMenu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Front\\Main' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/public/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Activator' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Activator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Deactivator' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Deactivator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Loader' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Loader.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Main' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Abilities_Access_Control' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Abilities_Access_Control.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Abilities_Processor' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Abilities_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Ability_Override_Processor' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Ability_Override_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Query' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Row' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Row.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Schema' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Schema.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Table' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Table.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Category_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Category_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Exposure_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Exposure_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Read_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Read_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Rest_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Rest_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Write_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Write_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Ability_Definition' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Ability_Definition.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Config' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Config.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Processor' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Registry' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Registry.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Config_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Config_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Rest_Controller' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Rest_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Formatter' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Sanitizer' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Sanitizer.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Validator' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Validator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Merger' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Merger.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Registry_Query' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Registry_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Source_Detector' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Source_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Protected_Abilities' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Protected_Abilities.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Sanitizer' => array(
-		'version' => '0.0.3.0',
+		'version' => '0.0.4.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Sanitizer.php'
 	),
 	'AcrossAI_Addon\\AddonsPage' => array(
