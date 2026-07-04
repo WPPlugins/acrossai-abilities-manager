@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "acrossai-co/main-menu",
-            "version": "0.0.10",
-            "version_normalized": "0.0.10.0",
+            "version": "0.0.11",
+            "version_normalized": "0.0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/acrossai-co/main-menu.git",
-                "reference": "5173abbfa8ae090d1c8e34920870b63cf3ed5d27"
+                "reference": "ed6d21b3760d7066b2ade409379868ba14bbc355"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/acrossai-co/main-menu/zipball/5173abbfa8ae090d1c8e34920870b63cf3ed5d27",
-                "reference": "5173abbfa8ae090d1c8e34920870b63cf3ed5d27",
+                "url": "https://api.github.com/repos/acrossai-co/main-menu/zipball/ed6d21b3760d7066b2ade409379868ba14bbc355",
+                "reference": "ed6d21b3760d7066b2ade409379868ba14bbc355",
                 "shasum": ""
             },
             "require": {
@@ -20,7 +20,7 @@
                 "freemius/wordpress-sdk": "^2.0",
                 "php": ">=8.1"
             },
-            "time": "2026-07-02T10:14:38+00:00",
+            "time": "2026-07-04T01:01:24+00:00",
             "type": "library",
             "extra": {
                 "wp-requires": "6.0",
@@ -40,7 +40,7 @@
             "description": "AcrossAI Admin Dashboard — parent menu, shared Settings page (Settings API), manager submenu slots, and an Add-ons page with Freemius integration.",
             "support": {
                 "issues": "https://github.com/acrossai-co/main-menu/issues",
-                "source": "https://github.com/acrossai-co/main-menu/tree/0.0.10"
+                "source": "https://github.com/acrossai-co/main-menu/tree/0.0.11"
             },
             "install-path": "../acrossai-co/main-menu"
         },
