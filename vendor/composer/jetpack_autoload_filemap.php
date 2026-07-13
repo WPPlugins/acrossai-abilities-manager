@@ -11,7 +11,7 @@ return array(
 		'path'    => $vendorDir . '/berlindb/core/autoloader.php'
 	),
 	'8d50dc88e56bace65e1e72f6017983ed' => array(
-		'version' => '2.13.2.0',
+		'version' => '2.13.3.0',
 		'path'    => $vendorDir . '/freemius/wordpress-sdk/start.php'
 	),
 );

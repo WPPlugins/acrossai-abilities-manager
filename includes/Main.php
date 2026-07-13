@@ -191,7 +191,7 @@ final class Main {
 		$this->define( 'ACROSSAI_ABILITIES_MANAGER_PLUGIN_URL', plugin_dir_url( \ACROSSAI_ABILITIES_MANAGER_PLUGIN_FILE ) );
 		$this->define( 'ACROSSAI_ABILITIES_MANAGER_PLUGIN_NAME_SLUG', $this->plugin_name );
 		$this->define( 'ACROSSAI_ABILITIES_MANAGER_PLUGIN_NAME', 'AcrossAI Abilities Manager' );
-		$this->define( 'ACROSSAI_ABILITIES_MANAGER_VERSION', '0.0.5' );
+		$this->define( 'ACROSSAI_ABILITIES_MANAGER_VERSION', '0.0.6' );
 	}
 
 	/**
@@ -298,16 +298,34 @@ final class Main {
 		$ability_library_menu = \AcrossAI_Abilities_Manager\Admin\Partials\LibraryMenu::instance();
 		$this->loader->add_action( 'admin_menu', $ability_library_menu, 'register_submenu' );
 
-		// Settings sections (Feature 019; reparented to host page in Feature 038).
+		// Settings sections (Feature 019; reparented to host page in Feature 038;
+		// migrated to instance-method API + tab-scoped option_group in Feature 045).
 		// Host page rendering owned by acrossai-co/main-menu — the plugin
 		// only contributes (a) an "Abilities" tab via the
-		// `acrossai_settings_tabs` filter, and (b) three settings sections
-		// targeting the per-tab page slug derived by SettingsPage::tab_page_slug().
-		// option_group stays 'acrossai-settings' (shared across all tabs).
+		// `acrossai_settings_tabs` filter, and (b) settings sections
+		// targeting the per-tab page slug derived by
+		// SettingsPage::get_settings_renderer()->tab_page_slug() (main-menu v0.0.14+).
+		// option_group is the SAME tab-scoped slug, so each tab has its own
+		// whitelist — preventing the cross-tab option-clobber bug that
+		// shared-`acrossai-settings` had in 0.0.12.
 		// Named variable before Loader call — Boot Flow Rule variable-first pattern (AC-HOOKS-MAIN).
 		$settings_menu = \AcrossAI_Abilities_Manager\Admin\Partials\SettingsMenu::instance();
 		$this->loader->add_filter( 'acrossai_settings_tabs', $settings_menu, 'register_tab' );
 		$this->loader->add_action( 'admin_init', $settings_menu, 'register_settings' );
+
+		// Feature 046 — Absorbed Core Settings field (extra MIME types) renders
+		// INSIDE the existing Abilities tab. Core_Settings_Menu does not register
+		// its own tab and does not register a second uninstall-opt-in; the
+		// manager's SettingsMenu owns both concerns. Variable-first per AC-HOOKS-MAIN.
+		$core_settings_menu = \AcrossAI_Abilities_Manager\Admin\Partials\Core_Settings_Menu::instance();
+		$this->loader->add_action( 'admin_init', $core_settings_menu, 'register_settings' );
+
+		// Uninstall Settings section is wired LAST — priority 20 pushes it below
+		// every default-priority section (Display Settings above, plus
+		// Core_Settings_Menu's Upload Media Abilities section). Sections render
+		// in the order they were added, so a later priority puts this at the
+		// bottom of the Abilities tab.
+		$this->loader->add_action( 'admin_init', $settings_menu, 'register_uninstall_settings', 20 );
 
 		// Add-ons submenu page (Feature 026, updated Feature 030, moved Feature 039).
 		// Package migration: acrossai-co/addons-page → acrossai-co/main-menu (AddonsPage now bundled).
@@ -322,8 +340,8 @@ final class Main {
 				new \AcrossAI_Addon\AddonsPage(
 					ACROSSAI_ABILITIES_MANAGER_PLUGIN_FILE,
 					array(
-						'fs_product_id' => '31230',
-						'fs_public_key' => 'pk_0f116582ac1b8e608827094024b1f',
+						'fs_product_id' => '34418',
+						'fs_public_key' => 'pk_d61a7ddb1a619f7697fbb4fc397b6',
 						'fs_slug'       => 'acrossai-abilities-manager',
 					)
 				);
@@ -403,6 +421,15 @@ final class Main {
 		// Named variable before Loader call — Boot Flow Rule variable-first pattern.
 		$ability_library_processor = \AcrossAI_Abilities_Manager\Includes\Modules\Library\AcrossAI_Ability_Library_Processor::instance();
 		$this->loader->add_action( 'wp_abilities_api_init', $ability_library_processor, 'register_abilities', 5 );
+
+		// Feature 046 — Absorbed Core Abilities Bootstrap. Registers 17 category
+		// callbacks with the Loader (each is one $this->loader->add_action on
+		// wp_abilities_api_categories_init) and hooks the 176-class ability
+		// instantiation to plugins_loaded @ P20 matching the companion plugin's
+		// original hook point. See specs/046-absorb-core-abilities-into-manager/.
+		$core_abilities_bootstrap = \AcrossAI_Abilities_Manager\Includes\Abilities\AcrossAI_Core_Abilities_Bootstrap::instance();
+		$core_abilities_bootstrap->register_category_callbacks( $this->loader );
+		$this->loader->add_action( 'plugins_loaded', $core_abilities_bootstrap, 'register_abilities', 20 );
 	}
 
 	/**
