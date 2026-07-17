@@ -7,5 +7,4 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'b2267f349eb5cfd4cbd96e5552085d54' => $vendorDir . '/berlindb/core/autoloader.php',
-    '8d50dc88e56bace65e1e72f6017983ed' => $vendorDir . '/freemius/wordpress-sdk/start.php',
 );

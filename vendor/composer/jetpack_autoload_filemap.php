@@ -10,8 +10,4 @@ return array(
 		'version' => '3.0.0.0',
 		'path'    => $vendorDir . '/berlindb/core/autoloader.php'
 	),
-	'8d50dc88e56bace65e1e72f6017983ed' => array(
-		'version' => '2.13.3.0',
-		'path'    => $vendorDir . '/freemius/wordpress-sdk/start.php'
-	),
 );

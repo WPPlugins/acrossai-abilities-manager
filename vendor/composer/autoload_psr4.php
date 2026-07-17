@@ -10,7 +10,6 @@ return array(
     'BerlinDB\\' => array($vendorDir . '/berlindb/core/src'),
     'Automattic\\Jetpack\\Autoloader\\' => array($vendorDir . '/automattic/jetpack-autoloader/src'),
     'AcrossAI_Main_Menu\\' => array($vendorDir . '/acrossai-co/main-menu/src'),
-    'AcrossAI_Addon\\' => array($vendorDir . '/acrossai-co/main-menu/src/Addons'),
     'AcrossAI_Abilities_Manager\\Includes\\' => array($baseDir . '/includes'),
     'AcrossAI_Abilities_Manager\\Front\\' => array($baseDir . '/public'),
     'AcrossAI_Abilities_Manager\\Admin\\' => array($baseDir . '/admin'),

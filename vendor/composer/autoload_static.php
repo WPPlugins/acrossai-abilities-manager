@@ -4,11 +4,10 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1
+class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
-        '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
     );
 
     public static $prefixLengthsPsr4 = array (
@@ -24,7 +23,6 @@ class ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1
         array (
             'Automattic\\Jetpack\\Autoloader\\' => 30,
             'AcrossAI_Main_Menu\\' => 19,
-            'AcrossAI_Addon\\' => 15,
             'AcrossAI_Abilities_Manager\\Includes\\' => 36,
             'AcrossAI_Abilities_Manager\\Front\\' => 33,
             'AcrossAI_Abilities_Manager\\Admin\\' => 33,
@@ -47,10 +45,6 @@ class ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1
         'AcrossAI_Main_Menu\\' =>
         array (
             0 => __DIR__ . '/..' . '/acrossai-co/main-menu/src',
-        ),
-        'AcrossAI_Addon\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons',
         ),
         'AcrossAI_Abilities_Manager\\Includes\\' =>
         array (
@@ -329,19 +323,9 @@ class ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1
         'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Source_Detector' => __DIR__ . '/../..' . '/includes/Utilities/AcrossAI_Ability_Source_Detector.php',
         'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Protected_Abilities' => __DIR__ . '/../..' . '/includes/Utilities/AcrossAI_Protected_Abilities.php',
         'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Sanitizer' => __DIR__ . '/../..' . '/includes/Utilities/AcrossAI_Sanitizer.php',
-        'AcrossAI_Addon\\AddonsPage' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/AddonsPage.php',
-        'AcrossAI_Addon\\AddonsRegistry' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/AddonsRegistry.php',
-        'AcrossAI_Addon\\AjaxHandlers' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/AjaxHandlers.php',
-        'AcrossAI_Addon\\Assets' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/Assets.php',
-        'AcrossAI_Addon\\ButtonState' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/ButtonState.php',
-        'AcrossAI_Addon\\ConsumerPluginLocator' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/ConsumerPluginLocator.php',
-        'AcrossAI_Addon\\FreemiusBridge' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/FreemiusBridge.php',
-        'AcrossAI_Addon\\FreemiusInitializer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/FreemiusInitializer.php',
-        'AcrossAI_Addon\\Installer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/Installer.php',
-        'AcrossAI_Addon\\MenuRegistrar' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/MenuRegistrar.php',
-        'AcrossAI_Addon\\Notices' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/Notices.php',
-        'AcrossAI_Addon\\PageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/PageRenderer.php',
-        'AcrossAI_Addon\\PendingAddon' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Addons/PendingAddon.php',
+        'AcrossAI_Main_Menu\\AddonsAjaxHandlers' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsAjaxHandlers.php',
+        'AcrossAI_Main_Menu\\AddonsInstaller' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsInstaller.php',
+        'AcrossAI_Main_Menu\\AddonsPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsPageRenderer.php',
         'AcrossAI_Main_Menu\\DashboardRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/DashboardRenderer.php',
         'AcrossAI_Main_Menu\\MenuRegistrar' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/MenuRegistrar.php',
         'AcrossAI_Main_Menu\\SettingsPage' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/SettingsPage.php',
@@ -418,9 +402,9 @@ class ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitd003dcc4d8060dfd6ca323bac937b6e1::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$classMap;
 
         }, null, ClassLoader::class);
     }
