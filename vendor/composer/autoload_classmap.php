@@ -89,6 +89,7 @@ return array(
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post' => $baseDir . '/includes/Abilities/Content/Update_Post.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post_Meta' => $baseDir . '/includes/Abilities/Content/Update_Post_Meta.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Category_Registrar' => $baseDir . '/includes/Abilities/Core/Category_Registrar.php',
+    'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Rollback' => $baseDir . '/includes/Abilities/Core/Wp_Core_Rollback.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Update' => $baseDir . '/includes/Abilities/Core/Wp_Core_Update.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Update_Check' => $baseDir . '/includes/Abilities/Core/Wp_Core_Update_Check.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Category_Registrar' => $baseDir . '/includes/Abilities/Cron/Category_Registrar.php',

@@ -144,6 +144,7 @@ class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post' => __DIR__ . '/../..' . '/includes/Abilities/Content/Update_Post.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post_Meta' => __DIR__ . '/../..' . '/includes/Abilities/Content/Update_Post_Meta.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Category_Registrar' => __DIR__ . '/../..' . '/includes/Abilities/Core/Category_Registrar.php',
+        'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Rollback' => __DIR__ . '/../..' . '/includes/Abilities/Core/Wp_Core_Rollback.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Update' => __DIR__ . '/../..' . '/includes/Abilities/Core/Wp_Core_Update.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Wp_Core_Update_Check' => __DIR__ . '/../..' . '/includes/Abilities/Core/Wp_Core_Update_Check.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Category_Registrar' => __DIR__ . '/../..' . '/includes/Abilities/Cron/Category_Registrar.php',
