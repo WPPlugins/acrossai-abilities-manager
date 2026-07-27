@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
+class ComposerStaticInit09b63021a26917cab988c79d346deaee
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
@@ -224,6 +224,7 @@ class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Get_Font_Family' => __DIR__ . '/../..' . '/includes/Abilities/Fonts/Get_Font_Family.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\List_Font_Faces' => __DIR__ . '/../..' . '/includes/Abilities/Fonts/List_Font_Faces.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\List_Font_Families' => __DIR__ . '/../..' . '/includes/Abilities/Fonts/List_Font_Families.php',
+        'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Integrations\\ACF' => __DIR__ . '/../..' . '/includes/Abilities/Integrations/ACF.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Category_Registrar' => __DIR__ . '/../..' . '/includes/Abilities/Media/Category_Registrar.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Delete_Media' => __DIR__ . '/../..' . '/includes/Abilities/Media/Delete_Media.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Get_Media' => __DIR__ . '/../..' . '/includes/Abilities/Media/Get_Media.php',
@@ -371,6 +372,7 @@ class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
         'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Config' => __DIR__ . '/../..' . '/includes/Modules/Library/AcrossAI_Ability_Library_Config.php',
         'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Processor' => __DIR__ . '/../..' . '/includes/Modules/Library/AcrossAI_Ability_Library_Processor.php',
         'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Registry' => __DIR__ . '/../..' . '/includes/Modules/Library/AcrossAI_Ability_Library_Registry.php',
+        'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Integrations\\AcrossAI_Integration_Ability_Base' => __DIR__ . '/../..' . '/includes/Modules/Library/Integrations/AcrossAI_Integration_Ability_Base.php',
         'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Config_Controller' => __DIR__ . '/../..' . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Config_Controller.php',
         'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Rest_Controller' => __DIR__ . '/../..' . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Rest_Controller.php',
         'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Formatter' => __DIR__ . '/../..' . '/includes/Utilities/AcrossAI_Abilities_Formatter.php',
@@ -384,6 +386,7 @@ class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
         'AcrossAI_Main_Menu\\AddonsAjaxHandlers' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsAjaxHandlers.php',
         'AcrossAI_Main_Menu\\AddonsInstaller' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsInstaller.php',
         'AcrossAI_Main_Menu\\AddonsPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/AddonsPageRenderer.php',
+        'AcrossAI_Main_Menu\\ConsultationsPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/ConsultationsPageRenderer.php',
         'AcrossAI_Main_Menu\\DashboardRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/DashboardRenderer.php',
         'AcrossAI_Main_Menu\\MenuRegistrar' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/MenuRegistrar.php',
         'AcrossAI_Main_Menu\\SettingsPage' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/SettingsPage.php',
@@ -460,9 +463,9 @@ class ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit69b24ae1837dad1e1a5d55942ae00039::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit09b63021a26917cab988c79d346deaee::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit09b63021a26917cab988c79d346deaee::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit09b63021a26917cab988c79d346deaee::$classMap;
 
         }, null, ClassLoader::class);
     }
