@@ -52,36 +52,35 @@ class AddonsPageRenderer {
 	 */
 	private const ADDONS = array(
 		array(
-			'slug'        => 'acrossai-abilities-manager',
-			'name'        => 'AcrossAI Abilities Manager',
-			'description' => 'Discover, inspect, and manage WordPress Abilities registered on your site — browse the registry, view schemas, and control which abilities are exposed.',
-			'icon'        => 'https://ps.w.org/acrossai-abilities-manager/assets/icon-128x128.png',
-			'more_url'    => 'https://wordpress.org/plugins/acrossai-abilities-manager/',
-			'source'      => 'wordpress.org',
+			'slug'           => 'acrossai-abilities-manager',
+			'name'           => 'AcrossAI Abilities Manager',
+			'description'    => 'Discover, inspect, and manage WordPress Abilities registered on your site — browse the registry, view schemas, and control which abilities are exposed.',
+			'icon'           => 'https://acrossai.co/wp-content/uploads/2026/07/acrossai-logo-2.svg',
+			'more_url'       => 'https://wordpress.org/plugins/acrossai-abilities-manager/',
+			'learn_more_url' => 'https://acrossai.co/abilities-manager/',
+			'source'         => 'wordpress.org',
 		),
 		array(
-			'slug'        => 'acrossai-mcp-manager',
-			'name'        => 'AcrossAI MCP Manager',
-			'description' => 'Seamless integration with Model Context Protocol (MCP) servers — lets AI assistants and code editors safely access your WordPress site via secure application passwords.',
-			'icon'        => 'https://ps.w.org/acrossai-mcp-manager/assets/icon-128x128.png',
-			'more_url'    => 'https://wordpress.org/plugins/acrossai-mcp-manager/',
-			'source'      => 'wordpress.org',
+			'slug'           => 'acrossai-mcp-manager',
+			'name'           => 'AcrossAI MCP Manager',
+			'description'    => 'Seamless integration with Model Context Protocol (MCP) servers — lets AI assistants and code editors safely access your WordPress site via secure application passwords.',
+			'icon'           => 'https://acrossai.co/wp-content/uploads/2026/07/acrossai-logo-2.svg',
+			'more_url'       => 'https://wordpress.org/plugins/acrossai-mcp-manager/',
+			'learn_more_url' => 'https://acrossai.co/mcp-manager/',
+			'source'         => 'wordpress.org',
 		),
 		array(
-			'slug'        => 'acrossai-model-manager',
-			'name'        => 'AcrossAI Model Manager',
-			'description' => 'Control which AI model is used per capability, set request time limits, and review a full audit log of every AI generation call on your site.',
-			'icon'        => 'https://ps.w.org/acrossai-model-manager/assets/icon-128x128.png',
-			'more_url'    => 'https://wordpress.org/plugins/acrossai-model-manager/',
-			'source'      => 'wordpress.org',
-		),
-		array(
-			'slug'        => 'turn-off-ai-features',
-			'name'        => 'Turn Off AI Features',
-			'description' => 'Disable AI functionality in WordPress without touching code. Hooks into wp_supports_ai to return false when the option is enabled.',
-			'icon'        => 'https://ps.w.org/turn-off-ai-features/assets/icon-128x128.png',
-			'more_url'    => 'https://wordpress.org/plugins/turn-off-ai-features/',
-			'source'      => 'wordpress.org',
+			'slug'           => 'ai-connectors',
+			'name'           => 'AI Connectors',
+			'description'    => 'Connect your WordPress site to leading AI platforms and services with pre-built connectors — extend your workflows without writing custom integrations.',
+			'icon'           => 'https://acrossai.co/wp-content/uploads/2026/07/acrossai-logo-2.svg',
+			'more_url'       => 'https://acrossai.co/ai-connectors/#pricing',
+			'learn_more_url' => 'https://acrossai.co/claude-connectors/',
+			'source'         => 'external',
+			// The paid "AI Connectors" bundle installs as the
+			// `acrossai-ai-connectors` plugin — folder name differs from the
+			// registry slug, so declare it explicitly for install detection.
+			'install_folder' => 'acrossai-ai-connectors',
 		),
 	);
 
@@ -148,9 +147,9 @@ class AddonsPageRenderer {
 		}
 		if ( is_plugin_active( $plugin_file ) ) {
 			return [
-				'action'    => 'deactivate',
-				'label'     => __( 'Deactivate', 'acrossai' ),
-				'css_class' => 'button',
+				'action'    => 'running',
+				'label'     => __( 'Running', 'acrossai' ),
+				'css_class' => 'acrossai-addons__status acrossai-addons__status--active',
 			];
 		}
 		return [
@@ -199,16 +198,21 @@ class AddonsPageRenderer {
 		printf( '<p class="acrossai-addons__desc">%s</p>', esc_html( $addon['description'] ?? '' ) );
 
 		echo '<div class="acrossai-addons__actions">';
-		if ( AddonsInstaller::is_installable_source( $addon ) ) {
+		$is_installed = null !== $this->installer->find_plugin_file( $addon );
+		if ( AddonsInstaller::is_installable_source( $addon ) || $is_installed ) {
+			// wp.org source → Install/Activate/Running.
+			// Non-wp.org but already installed (e.g. paid add-on uploaded via
+			// Plugins → Add New) → Activate/Running, but never Install.
 			$this->render_install_button( $addon );
 		} else {
+			// Non-wp.org and not installed → external "Get add-on ↗" link.
 			$this->render_external_link( $addon );
 		}
-		if ( ! empty( $addon['more_url'] ) && AddonsInstaller::is_installable_source( $addon ) ) {
+		if ( ! empty( $addon['learn_more_url'] ) ) {
 			printf(
 				'<a class="acrossai-addons__more" href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-				esc_url( $addon['more_url'] ),
-				esc_html__( 'More info', 'acrossai' )
+				esc_url( $addon['learn_more_url'] ),
+				esc_html__( 'Learn more', 'acrossai' )
 			);
 		}
 		echo '</div>';
@@ -217,9 +221,18 @@ class AddonsPageRenderer {
 		echo '</div>';
 	}
 
-	/** Render the AJAX-driven Install / Activate / Deactivate button (wp.org add-ons only). */
+	/** Render the AJAX-driven Install / Activate button, OR a non-clickable "Running" badge when the plugin is active (wp.org add-ons only). */
 	private function render_install_button( array $addon ): void {
 		$state = $this->button_state_for( $addon );
+		if ( 'running' === $state['action'] ) {
+			printf(
+				'<span class="%s" aria-label="%s"><span class="acrossai-addons__status-dot" aria-hidden="true"></span>%s</span>',
+				esc_attr( $state['css_class'] ),
+				esc_attr__( 'Plugin is active', 'acrossai' ),
+				esc_html( $state['label'] )
+			);
+			return;
+		}
 		printf(
 			'<button type="button" class="acrossai-addons__btn %s" data-action="%s">%s</button>',
 			esc_attr( $state['css_class'] ),
@@ -253,9 +266,15 @@ class AddonsPageRenderer {
 <style>
 .acrossai-addons__grid {
 	display: grid;
-	grid-template-columns: repeat( auto-fill, minmax( 320px, 1fr ) );
+	grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
 	gap: 20px;
 	margin-top: 20px;
+}
+@media ( max-width: 1100px ) {
+	.acrossai-addons__grid { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+}
+@media ( max-width: 720px ) {
+	.acrossai-addons__grid { grid-template-columns: minmax( 0, 1fr ); }
 }
 .acrossai-addons__card {
 	background: #fff;
@@ -282,8 +301,10 @@ class AddonsPageRenderer {
 	height: 56px;
 	flex: 0 0 56px;
 	border-radius: 6px;
-	object-fit: cover;
+	object-fit: contain;
 	background: #f0f0f1;
+	padding: 6px;
+	box-sizing: border-box;
 }
 .acrossai-addons__icon--placeholder {
 	background: linear-gradient( 135deg, #2271b1 0%, #135e96 100% );
@@ -310,6 +331,30 @@ class AddonsPageRenderer {
 .acrossai-addons__btn[disabled] {
 	opacity: 0.6;
 	cursor: progress;
+}
+.acrossai-addons__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: default;
+	user-select: none;
+}
+.acrossai-addons__status--active {
+	background: #edfaf1;
+	color: #00733b;
+	border: 1px solid #b8e6c8;
+}
+.acrossai-addons__status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #00a854;
+	box-shadow: 0 0 0 3px rgba( 0, 168, 84, 0.15 );
 }
 .acrossai-addons__more {
 	font-size: 12px;

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit09b63021a26917cab988c79d346deaee
+class ComposerStaticInit3a38716af83cd76e97a24ab145918606
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
@@ -463,9 +463,9 @@ class ComposerStaticInit09b63021a26917cab988c79d346deaee
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit09b63021a26917cab988c79d346deaee::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit09b63021a26917cab988c79d346deaee::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit09b63021a26917cab988c79d346deaee::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$classMap;
 
         }, null, ClassLoader::class);
     }

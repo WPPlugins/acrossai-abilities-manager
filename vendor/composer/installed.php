@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpboilerplate/acrossai-abilities-manager',
-        'pretty_version' => '0.0.18',
-        'version' => '0.0.18.0',
-        'reference' => '6f12789aa717cf5b2b1ab62dbe42742dca80df8b',
+        'pretty_version' => '0.0.19',
+        'version' => '0.0.19.0',
+        'reference' => '8aac98e61c928cf052756582c5719db50a6aed71',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'acrossai-co/main-menu' => array(
-            'pretty_version' => '0.0.27',
-            'version' => '0.0.27.0',
-            'reference' => '2157cbf5dc8cca4ce20ce56c7650d7e984b42d31',
+            'pretty_version' => '0.0.29',
+            'version' => '0.0.29.0',
+            'reference' => 'c051a97d449594f6887c6dabe25b8d134e979dc7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../acrossai-co/main-menu',
             'aliases' => array(),
@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'wpboilerplate/acrossai-abilities-manager' => array(
-            'pretty_version' => '0.0.18',
-            'version' => '0.0.18.0',
-            'reference' => '6f12789aa717cf5b2b1ab62dbe42742dca80df8b',
+            'pretty_version' => '0.0.19',
+            'version' => '0.0.19.0',
+            'reference' => '8aac98e61c928cf052756582c5719db50a6aed71',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
