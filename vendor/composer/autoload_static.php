@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3a38716af83cd76e97a24ab145918606
+class ComposerStaticInit1af2fd7607437cedbacc67b61a76db43
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
@@ -389,8 +389,12 @@ class ComposerStaticInit3a38716af83cd76e97a24ab145918606
         'AcrossAI_Main_Menu\\ConsultationsPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/ConsultationsPageRenderer.php',
         'AcrossAI_Main_Menu\\DashboardRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/DashboardRenderer.php',
         'AcrossAI_Main_Menu\\MenuRegistrar' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/MenuRegistrar.php',
+        'AcrossAI_Main_Menu\\Notices' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Notices.php',
+        'AcrossAI_Main_Menu\\NoticesAjaxHandlers' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/NoticesAjaxHandlers.php',
+        'AcrossAI_Main_Menu\\NoticesPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/NoticesPageRenderer.php',
         'AcrossAI_Main_Menu\\SettingsPage' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/SettingsPage.php',
         'AcrossAI_Main_Menu\\SettingsPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/SettingsPageRenderer.php',
+        'AcrossAI_Main_Menu\\SummaryNoticeEmitter' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/SummaryNoticeEmitter.php',
         'AcrossAI_Main_Menu\\TabbedPageRenderer' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/TabbedPageRenderer.php',
         'AcrossAI_Main_Menu\\Tabs' => __DIR__ . '/..' . '/acrossai-co/main-menu/src/Tabs.php',
         'Automattic\\Jetpack\\Autoloader\\AutoloadFileWriter' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/AutoloadFileWriter.php',
@@ -463,9 +467,9 @@ class ComposerStaticInit3a38716af83cd76e97a24ab145918606
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit3a38716af83cd76e97a24ab145918606::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$classMap;
 
         }, null, ClassLoader::class);
     }
