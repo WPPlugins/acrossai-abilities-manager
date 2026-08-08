@@ -7,1291 +7,1291 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'AcrossAI_Abilities_Manager\\Admin\\Main' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/admin/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\Core_Settings_Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/admin/Partials/Core_Settings_Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\LibraryMenu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/admin/Partials/LibraryMenu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/admin/Partials/Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Admin\\Partials\\SettingsMenu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/admin/Partials/SettingsMenu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Front\\Main' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/public/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AcrossAI_Core_Abilities_Bootstrap' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AcrossAI_Core_Abilities_Bootstrap.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\Get_Admin_Menu_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/Get_Admin_Menu_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\Get_Admin_Menu_Navigation_Target' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/Get_Admin_Menu_Navigation_Target.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\List_Admin_Menu_Pages' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/List_Admin_Menu_Pages.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\List_Admin_Settings' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/List_Admin_Settings.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\AdminMenu\\Refresh_Admin_Menu_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/AdminMenu/Refresh_Admin_Menu_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Create_Block_Pattern' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Create_Block_Pattern.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Create_Block_Style_Variation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Create_Block_Style_Variation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Create_Block_Template' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Create_Block_Template.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Create_Block_Template_Part' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Create_Block_Template_Part.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Create_Global_Style' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Create_Global_Style.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Delete_Block_Pattern' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Delete_Block_Pattern.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Delete_Block_Style_Variation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Delete_Block_Style_Variation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Delete_Block_Template' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Delete_Block_Template.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Delete_Block_Template_Part' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Delete_Block_Template_Part.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Delete_Global_Style' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Delete_Global_Style.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Get_Site_Editor_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Get_Site_Editor_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Block_Areas' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Block_Areas.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Block_Patterns' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Block_Patterns.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Block_Style_Variations' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Block_Style_Variations.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Block_Template_Parts' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Block_Template_Parts.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Block_Templates' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Block_Templates.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Blocks' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Blocks.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Global_Styles' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Global_Styles.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\List_Reusable_Blocks' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/List_Reusable_Blocks.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Block' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Block.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Block_Pattern' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Block_Pattern.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Block_Style_Variation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Block_Style_Variation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Block_Template' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Block_Template.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Block_Template_Part' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Block_Template_Part.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Global_Style' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Global_Style.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Read_Theme_Json' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Read_Theme_Json.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Refresh_Site_Editor_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Refresh_Site_Editor_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Block_Pattern' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Block_Pattern.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Block_Style_Variation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Block_Style_Variation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Block_Template' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Block_Template.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Block_Template_Part' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Block_Template_Part.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Global_Style' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Global_Style.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Block\\Update_Theme_Json' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Block/Update_Theme_Json.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cache\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cache/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cache\\Flush_Object_Cache' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cache/Flush_Object_Cache.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cache\\Flush_Rewrite_Rules' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cache/Flush_Rewrite_Rules.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cache\\Flush_Transients' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cache/Flush_Transients.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Approve_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Approve_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Bulk_Update_Comments' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Bulk_Update_Comments.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Comment_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Comment_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Create_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Create_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Delete_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Delete_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Get_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Get_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Get_Comment_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Get_Comment_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\List_Comments' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/List_Comments.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Mark_As_Spam' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Mark_As_Spam.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Moderation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Moderation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Unapprove_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Unapprove_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Update_Comment' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Update_Comment.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Comments\\Update_Comment_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Comments/Update_Comment_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Apply_Internal_Link_Suggestion' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Apply_Internal_Link_Suggestion.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Audit_Internal_Links' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Audit_Internal_Links.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Create_Internal_Link_Suggestions' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Create_Internal_Link_Suggestions.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Find_Internal_Links' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Find_Internal_Links.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Find_Related_Content' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Find_Related_Content.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Get_Internal_Link_Policy' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Get_Internal_Link_Policy.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\List_Internal_Link_Suggestions' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/List_Internal_Link_Suggestions.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Refresh_Content_Index_Batch' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Refresh_Content_Index_Batch.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Review_Internal_Link_Suggestion' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Review_Internal_Link_Suggestion.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Search_Content_Chunks' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Search_Content_Chunks.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Search_Content_Items' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Search_Content_Items.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\ContentSearch\\Suggestion_Store' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/ContentSearch/Suggestion_Store.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Create_Cpt_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Create_Cpt_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Create_Page' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Create_Page.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Create_Post' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Create_Post.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Cpt_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Delete_Cpt_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Post' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Delete_Post.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Cpt_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Get_Cpt_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Jet_Engine_Options_Page' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Get_Jet_Engine_Options_Page.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Page' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Get_Page.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Post' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Get_Post.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Post_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Get_Post_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Inspect_Post_Autosaves' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Inspect_Post_Autosaves.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Link_Post_Translation' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Link_Post_Translation.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Cpt_Item_Revisions' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Cpt_Item_Revisions.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Cpt_Items' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Cpt_Items.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Jet_Engine_Options_Pages' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Jet_Engine_Options_Pages.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Page_Revisions' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Page_Revisions.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Pages' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Pages.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Post_Revisions' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Post_Revisions.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Post_Translations' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Post_Translations.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Post_Types' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Post_Types.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\List_Posts' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/List_Posts.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Revision_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Revision_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Set_Post_Language' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Set_Post_Language.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Cpt_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Cpt_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Jet_Engine_Options_Page_Field' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Jet_Engine_Options_Page_Field.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Page' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Page.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Post.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post_Block' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Post_Block.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Update_Post_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Content/Update_Post_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Core/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Check_Wp_Core_Update' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Core/Check_Wp_Core_Update.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Reinstall_Wp_Core' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Core/Reinstall_Wp_Core.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Rollback_Wp_Core' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Core/Rollback_Wp_Core.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Core\\Update_Wp_Core' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Core/Update_Wp_Core.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Check_Cron_Job_Exists' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Check_Cron_Job_Exists.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Create_Cron_Job' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Create_Cron_Job.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Create_Cron_Schedule' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Create_Cron_Schedule.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Delete_Cron_Job' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Delete_Cron_Job.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Delete_Cron_Jobs_By_Hook' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Delete_Cron_Jobs_By_Hook.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Delete_Cron_Schedule' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Delete_Cron_Schedule.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Get_Cron_Job' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Get_Cron_Job.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Get_Cron_Schedule' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Get_Cron_Schedule.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Get_Cron_Status' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Get_Cron_Status.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Get_Next_Cron_Run' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Get_Next_Cron_Run.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\List_Cron_Jobs' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/List_Cron_Jobs.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\List_Cron_Schedules' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/List_Cron_Schedules.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\List_Overdue_Cron_Jobs' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/List_Overdue_Cron_Jobs.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Run_Cron_Job_Now' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Run_Cron_Job_Now.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Cron\\Update_Cron_Job' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Cron/Update_Cron_Job.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Delete_Db_Rows' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Delete_Db_Rows.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Explain_Db_Query' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Explain_Db_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Extract_Db_Schema' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Extract_Db_Schema.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Get_Db_Stats' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Get_Db_Stats.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Insert_Db_Row' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Insert_Db_Row.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\List_Db_Tables' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/List_Db_Tables.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Optimize_Db_Tables' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Optimize_Db_Tables.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Run_Db_Select_Query' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Run_Db_Select_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Database\\Update_Db_Rows' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Database/Update_Db_Rows.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Clear_Debug_Log' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Clear_Debug_Log.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Create_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Create_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Create_Zip_Backup' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Create_Zip_Backup.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Delete_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Delete_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Delete_Zip_Backup' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Delete_Zip_Backup.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Download_Zip_Backup' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Download_Zip_Backup.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Edit_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Edit_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Edit_Wp_Config' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Edit_Wp_Config.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Extract_Zip_Backup' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Extract_Zip_Backup.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\List_Zip_Backups' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/List_Zip_Backups.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Read_Debug_Log' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Read_Debug_Log.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Read_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Read_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Read_Wp_Config' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Read_Wp_Config.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\FileManager\\Upload_Zip_Backup' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/FileManager/Upload_Zip_Backup.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Create_Font_Face' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Create_Font_Face.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Create_Font_Family' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Create_Font_Family.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Delete_Font_Face' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Delete_Font_Face.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Delete_Font_Family' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Delete_Font_Family.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Get_Font_Face' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Get_Font_Face.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\Get_Font_Family' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/Get_Font_Family.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\List_Font_Faces' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/List_Font_Faces.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Fonts\\List_Font_Families' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Fonts/List_Font_Families.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Integrations\\ACF' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Integrations/ACF.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Delete_Media' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Delete_Media.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Get_Media' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Get_Media.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Get_Media_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Get_Media_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\List_Media' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/List_Media.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\List_Upload_Mime_Types' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/List_Upload_Mime_Types.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Media_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Media_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Rename_Media_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Rename_Media_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Update_Media' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Update_Media.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Update_Media_Meta' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Update_Media_Meta.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Update_Upload_Mime_Types' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Update_Upload_Mime_Types.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Media\\Upload_Media' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Media/Upload_Media.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Create_Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Create_Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Create_Menu_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Create_Menu_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Delete_Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Delete_Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Delete_Menu_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Delete_Menu_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Get_Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Get_Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Get_Menu_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Get_Menu_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Get_Navigation_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Get_Navigation_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\List_Menu_Items' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/List_Menu_Items.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\List_Menus' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/List_Menus.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\List_Navigation_Locations' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/List_Navigation_Locations.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Menu_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Menu_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Update_Menu' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Update_Menu.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Menus\\Update_Menu_Item' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Menus/Update_Menu_Item.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\Delete_Option' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/Delete_Option.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\Get_Option' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/Get_Option.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\List_Options' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/List_Options.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\Search_Options' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/Search_Options.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Options\\Update_Option' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Options/Update_Option.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Activate_Plugin' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Activate_Plugin.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Check_Plugin_Updates' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Check_Plugin_Updates.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Deactivate_Plugin' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Deactivate_Plugin.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Get_Plugin_Lifecycle_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Get_Plugin_Lifecycle_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Install_Plugin' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Install_Plugin.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\List_Plugins' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/List_Plugins.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Manage_Plugin_Files' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Manage_Plugin_Files.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Read_Plugin_Code' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Read_Plugin_Code.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Read_Plugin_Structure' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Read_Plugin_Structure.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Plugins\\Update_Plugin' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Plugins/Update_Plugin.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\Get_Recovery_Exit_Url' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/Get_Recovery_Exit_Url.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\Get_Recovery_Mode_Status' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/Get_Recovery_Mode_Status.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\List_Paused_Plugins' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/List_Paused_Plugins.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\List_Paused_Themes' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/List_Paused_Themes.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\List_Recent_Fatal_Errors' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/List_Recent_Fatal_Errors.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\Unpause_Plugin' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/Unpause_Plugin.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Recovery\\Unpause_Theme' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Recovery/Unpause_Theme.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Flush_Permalink_Structure' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Flush_Permalink_Structure.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Get_Permalink_Structure' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Get_Permalink_Structure.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Get_Site_Icon' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Get_Site_Icon.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Get_Site_Title' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Get_Site_Title.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Get_Tagline' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Get_Tagline.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Permalink_Presets' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Permalink_Presets.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Set_Permalink_Structure' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Set_Permalink_Structure.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Update_Site_Icon' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Update_Site_Icon.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Update_Site_Logo' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Update_Site_Logo.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Update_Site_Title' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Update_Site_Title.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Settings\\Update_Tagline' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Settings/Update_Tagline.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\SiteHealth\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/SiteHealth/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\SiteHealth\\Get_Site_Health_Info' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/SiteHealth/Get_Site_Health_Info.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\SiteHealth\\Get_Site_Health_Status' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/SiteHealth/Get_Site_Health_Status.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\SiteHealth\\Get_Site_Maintenance_Report' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/SiteHealth/Get_Site_Maintenance_Report.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Assign_Cpt_Terms' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Assign_Cpt_Terms.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Create_Term' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Create_Term.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Delete_Term' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Delete_Term.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Get_Taxonomy' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Get_Taxonomy.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Get_Term' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Get_Term.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\List_Cpt_Taxonomies' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/List_Cpt_Taxonomies.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\List_Taxonomies' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/List_Taxonomies.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\List_Terms' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/List_Terms.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Set_Term_Image' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Set_Term_Image.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Taxonomy_Routes' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Taxonomy_Routes.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Term_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Term_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Taxonomies\\Update_Term' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Taxonomies/Update_Term.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Activate_Theme' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Activate_Theme.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Delete_Theme' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Delete_Theme.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Edit_Theme_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Edit_Theme_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Get_Theme_Lifecycle_Context' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Get_Theme_Lifecycle_Context.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Install_Theme' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Install_Theme.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\List_Themes' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/List_Themes.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Read_Theme_Code' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Read_Theme_Code.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Read_Theme_Structure' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Read_Theme_Structure.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Themes\\Update_Theme' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Themes/Update_Theme.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Category_Registrar' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Category_Registrar.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Create_User' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Create_User.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Delete_User' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Delete_User.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Get_Current_User_Access' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Get_Current_User_Access.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Get_Role_Capabilities' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Get_Role_Capabilities.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Get_User' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Get_User.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\List_User_Roles' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/List_User_Roles.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\List_Users' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/List_Users.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Reset_User_Password' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Reset_User_Password.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Users\\Update_User' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Users/Update_User.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Backups_Storage' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Backups_Storage.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Block_Info' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Block_Info.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Block_Style_Variations\\Variation_Db' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Block_Style_Variations/Variation_Db.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Block_Style_Variations\\Variation_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Block_Style_Variations/Variation_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Block_Style_Variations\\Variation_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Block_Style_Variations/Variation_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Cron_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Cron_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\File_Mods_Guard' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/File_Mods_Guard.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Global_Styles\\Global_Styles_Db' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Global_Styles/Global_Styles_Db.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Global_Styles\\Global_Styles_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Global_Styles/Global_Styles_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Global_Styles\\Global_Styles_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Global_Styles/Global_Styles_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Jet_Engine_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Jet_Engine_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Lifecycle_Event_Log' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Lifecycle_Event_Log.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Mime_Types_Store' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Mime_Types_Store.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Multilang_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Multilang_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Pattern\\Pattern_Db' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Pattern/Pattern_Db.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Pattern\\Pattern_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Pattern/Pattern_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Pattern\\Pattern_Helper' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Pattern/Pattern_Helper.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Plugin_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Plugin_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template\\Template_Db' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template/Template_Db.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template\\Template_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template/Template_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template\\Template_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template/Template_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template_Part\\Template_Part_Db' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template_Part/Template_Part_Db.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template_Part\\Template_Part_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template_Part/Template_Part_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Template_Part\\Template_Part_File' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Template_Part/Template_Part_File.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Theme_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Theme_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\User_Helpers' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/User_Helpers.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Utilities\\Zip_Target_Resolver' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Abilities/Utilities/Zip_Target_Resolver.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Activator' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Activator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Deactivator' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Deactivator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\AcrossAI_Loader' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/AcrossAI_Loader.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Main' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Main.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Abilities_Access_Control' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Abilities_Access_Control.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Abilities_Processor' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Abilities_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\AcrossAI_Ability_Override_Processor' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/AcrossAI_Ability_Override_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Query' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Row' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Row.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Schema' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Schema.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Database\\AcrossAI_Abilities_Table' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Database/AcrossAI_Abilities_Table.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Category_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Category_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Exposure_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Exposure_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Read_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Read_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Rest_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Rest_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Abilities\\Rest\\AcrossAI_Abilities_Write_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Abilities/Rest/AcrossAI_Abilities_Write_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Ability_Definition' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Ability_Definition.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Config' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Config.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Processor' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Processor.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\AcrossAI_Ability_Library_Registry' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/AcrossAI_Ability_Library_Registry.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Integrations\\AcrossAI_Integration_Ability_Base' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Integrations/AcrossAI_Integration_Ability_Base.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Config_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Config_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Modules\\Library\\Rest\\AcrossAI_Ability_Library_Rest_Controller' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Modules/Library/Rest/AcrossAI_Ability_Library_Rest_Controller.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Formatter' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Formatter.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Sanitizer' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Sanitizer.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Abilities_Validator' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Abilities_Validator.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Merger' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Merger.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Registry_Query' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Registry_Query.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Ability_Source_Detector' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Ability_Source_Detector.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Protected_Abilities' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Protected_Abilities.php'
 	),
 	'AcrossAI_Abilities_Manager\\Includes\\Utilities\\AcrossAI_Sanitizer' => array(
-		'version' => '0.0.20.0',
+		'version' => '0.0.21.0',
 		'path'    => $baseDir . '/includes/Utilities/AcrossAI_Sanitizer.php'
 	),
 	'AcrossAI_Main_Menu\\AddonsAjaxHandlers' => array(
@@ -1611,55 +1611,47 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-version-selector.php'
 	),
 	'WPBoilerplate\\AccessControl\\AbstractProvider' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/AbstractProvider.php'
 	),
 	'WPBoilerplate\\AccessControl\\AccessControlManager' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/AccessControlManager.php'
 	),
-	'WPBoilerplate\\AccessControl\\BuddyBossProfileTypeProvider' => array(
-		'version' => '2.0.0.0',
-		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/BuddyBossProfileTypeProvider.php'
-	),
 	'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleQuery' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleQuery.php'
 	),
 	'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleRow' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleRow.php'
 	),
 	'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleSchema' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleSchema.php'
 	),
 	'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleTable' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleTable.php'
 	),
-	'WPBoilerplate\\AccessControl\\MemberPressMembershipProvider' => array(
-		'version' => '2.0.0.0',
-		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/MemberPressMembershipProvider.php'
-	),
 	'WPBoilerplate\\AccessControl\\RestApi\\RulesController' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/RestApi/RulesController.php'
 	),
 	'WPBoilerplate\\AccessControl\\Slug' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/Slug.php'
 	),
 	'WPBoilerplate\\AccessControl\\WpCapabilityProvider' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/WpCapabilityProvider.php'
 	),
 	'WPBoilerplate\\AccessControl\\WpRoleProvider' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/WpRoleProvider.php'
 	),
 	'WPBoilerplate\\AccessControl\\WpUserProvider' => array(
-		'version' => '2.0.0.0',
+		'version' => '3.1.0.0',
 		'path'    => $vendorDir . '/wpboilerplate/wpb-access-control/src/WpUserProvider.php'
 	),
 );

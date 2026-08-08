@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit1af2fd7607437cedbacc67b61a76db43
+class ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
@@ -451,12 +451,10 @@ class ComposerStaticInit1af2fd7607437cedbacc67b61a76db43
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'WPBoilerplate\\AccessControl\\AbstractProvider' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/AbstractProvider.php',
         'WPBoilerplate\\AccessControl\\AccessControlManager' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/AccessControlManager.php',
-        'WPBoilerplate\\AccessControl\\BuddyBossProfileTypeProvider' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/BuddyBossProfileTypeProvider.php',
         'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleQuery' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleQuery.php',
         'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleRow' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleRow.php',
         'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleSchema' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleSchema.php',
         'WPBoilerplate\\AccessControl\\Database\\Rule\\RuleTable' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/Database/Rule/RuleTable.php',
-        'WPBoilerplate\\AccessControl\\MemberPressMembershipProvider' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/MemberPressMembershipProvider.php',
         'WPBoilerplate\\AccessControl\\RestApi\\RulesController' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/RestApi/RulesController.php',
         'WPBoilerplate\\AccessControl\\Slug' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/Slug.php',
         'WPBoilerplate\\AccessControl\\WpCapabilityProvider' => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src/WpCapabilityProvider.php',
@@ -467,9 +465,9 @@ class ComposerStaticInit1af2fd7607437cedbacc67b61a76db43
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit1af2fd7607437cedbacc67b61a76db43::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$classMap;
 
         }, null, ClassLoader::class);
     }

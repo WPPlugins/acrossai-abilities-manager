@@ -170,17 +170,17 @@
         },
         {
             "name": "wpboilerplate/wpb-access-control",
-            "version": "v2.0.0",
-            "version_normalized": "2.0.0.0",
+            "version": "v3.1.0",
+            "version_normalized": "3.1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WPBoilerplate/wpb-access-control.git",
-                "reference": "4f0e94eef7c899c5155ea9351364d3efeeecb443"
+                "reference": "2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WPBoilerplate/wpb-access-control/zipball/4f0e94eef7c899c5155ea9351364d3efeeecb443",
-                "reference": "4f0e94eef7c899c5155ea9351364d3efeeecb443",
+                "url": "https://api.github.com/repos/WPBoilerplate/wpb-access-control/zipball/2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9",
+                "reference": "2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9",
                 "shasum": ""
             },
             "require": {
@@ -192,7 +192,7 @@
                 "brain/monkey": "^2.6",
                 "phpunit/phpunit": "^9.6"
             },
-            "time": "2026-06-30T18:42:47+00:00",
+            "time": "2026-08-08T08:57:32+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

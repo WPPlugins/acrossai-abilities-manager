@@ -29,11 +29,12 @@
  *
  * Access hierarchy (evaluated by user_has_access)
  * ------------------------------------------------
- *   1. access_control_key empty or 'everyone'    → allow.
- *   2. User has manage_options (administrator)   → always allow.
- *   3. User not authenticated (id = 0)           → deny.
- *   4. No provider found for the configured key  → deny.
- *   5. provider->user_has_access()               → allow or deny.
+ *   1. access_control_key empty or 'everyone'    → allow (public, no login required).
+ *   2. access_control_key 'authenticated'        → allow iff user is logged in.
+ *   3. User has manage_options (administrator)   → always allow.
+ *   4. User not authenticated (id = 0)           → deny.
+ *   5. No provider found for the configured key  → deny.
+ *   6. provider->user_has_access()               → allow or deny.
  *
  * @package WPBoilerplate\AccessControl
  * @since   1.0.0
@@ -56,7 +57,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class AccessControlManager {
 
-	const TYPE_EVERYONE = 'everyone';
+	const TYPE_EVERYONE      = 'everyone';
+	const TYPE_AUTHENTICATED = 'authenticated';
 
 	/**
 	 * WordPress filter tag used to collect provider instances.
@@ -140,16 +142,37 @@ class AccessControlManager {
 			new WpRoleProvider(),
 			new WpUserProvider(),
 			new WpCapabilityProvider(),
-			new BuddyBossProfileTypeProvider(),
-			new MemberPressMembershipProvider(),
 		);
 
 		/**
-		 * Filter the list of registered access-control providers.
+		 * Register additional access-control providers globally.
+		 *
+		 * Extension plugins (e.g. AcrossAI User Access Pro) hook this filter
+		 * once to make their providers available to every consumer of the
+		 * library, without any per-consumer bootstrap code. Fires *before*
+		 * the consumer-specific filter, so consumers can still veto or
+		 * customise anything an extension registered.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param AbstractProvider[] $providers  Providers registered so far.
+		 * @param string             $table_slug Per-consumer slug — extensions
+		 *                                       can inspect this to opt out of
+		 *                                       specific consumers if desired.
+		 */
+		$default_providers = (array) apply_filters(
+			'wpb_access_control_register_providers',
+			$default_providers,
+			$this->table_slug
+		);
+
+		/**
+		 * Filter the list of registered access-control providers for this
+		 * consumer instance only.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param AbstractProvider[] $providers Default providers list.
+		 * @param AbstractProvider[] $providers Providers after the global filter has run.
 		 */
 		$providers = (array) apply_filters( $this->providers_filter, $default_providers );
 
@@ -237,6 +260,14 @@ class AccessControlManager {
 
 		if ( '' === $ac_key || self::TYPE_EVERYONE === $ac_key ) {
 			return true;
+		}
+
+		if ( self::TYPE_AUTHENTICATED === $ac_key ) {
+			if ( $user_id > 0 ) {
+				return true;
+			}
+			do_action( 'wpb_access_control_denied', $user_id, $namespace, $key, $ac_key, $options );
+			return false;
 		}
 
 		if ( $user_id && user_can( $user_id, 'manage_options' ) ) {
