@@ -5,6 +5,25 @@ All notable changes to `acrossai-co/main-menu` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.33] - 2026-08-10
+
+### Changed
+- **AcrossAI Pro pricing links now point to `https://acrossai.co/pricing/#pricing`** (previously `https://acrossai.co/acrossai-pro/#pricing` and `https://acrossai.co/acrossai-pro/`). Applies to the AcrossAI Pro card on the Add-ons page (`more_url`, `learn_more_url`) and to both the primary "Get add-on" and secondary "Learn more" links on the dashboard AcrossAI Pro card.
+- **AcrossAI Pro description reworded** to mention user access control across AcrossAI plugins in addition to the AI-assistant connector profiles. Updated on the Add-ons page card and the dashboard card.
+
+## [0.0.32] - 2026-08-10
+
+### Changed
+- **Baseline add-on "AI Connectors" renamed to "AcrossAI Pro"** to match the upstream plugin (folder + main file are now `acrossai-pro/acrossai-pro.php`; previously distributed as `acrossai-ai-connectors`). Registry slug updated from `ai-connectors` to `acrossai-pro`; `install_folder` updated from `acrossai-ai-connectors` to `acrossai-pro` (folder now equals slug so the field is retained only for schema clarity); description swapped for the upstream plugin header text; marketing links updated to `https://acrossai.co/acrossai-pro/`. Consumers overriding this entry via the `acrossai_addons` filter must key off the new `acrossai-pro` slug.
+- **Dashboard card renamed to "AcrossAI Pro"** with the same description and link updates as the Add-ons entry.
+
+## [0.0.31] - 2026-08-02
+
+### Changed
+- **Notices submenu is now always registered.** Previously the submenu was only registered when at least one notice existed, which meant a bookmarked or shared link to `admin.php?page=acrossai-notices` returned "Sorry, you are not allowed to access this page." The page callback is now always wired up, so a direct visit renders the existing `NoticesPageRenderer` "All clear. No plugins are reporting issues right now." empty state.
+- **Empty-state sidebar entry is hidden via CSS**, not `remove_submenu_page()`. Removing the entry desynced `get_admin_page_parent()` and `$_registered_pages`, causing `user_can_access_admin_page()` to reject the request even for `manage_options` users. The new implementation prints a scoped inline `<style>` (`#adminmenu .wp-submenu li:has(> a[href="admin.php?page=…"]){display:none;}`) on `admin_head` when the notice count is zero — hides the whole `<li>` (no orphan bullet) while leaving the URL fully routable.
+- **`MenuRegistrar` gains a new public method** `print_notices_hide_css()` (the `admin_head` callback). No other public API changes.
+
 ## [0.0.30] - 2026-08-02
 
 ### Added

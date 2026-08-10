@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79
+class ComposerStaticInit646ed1c1ae6ada33cdc4a5dd325745d9
 {
     public static $files = array (
         'b2267f349eb5cfd4cbd96e5552085d54' => __DIR__ . '/..' . '/berlindb/core/autoloader.php',
@@ -145,6 +145,7 @@ class ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Create_Post' => __DIR__ . '/../..' . '/includes/Abilities/Content/Create_Post.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Cpt_Item' => __DIR__ . '/../..' . '/includes/Abilities/Content/Delete_Cpt_Item.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Post' => __DIR__ . '/../..' . '/includes/Abilities/Content/Delete_Post.php',
+        'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Post_Meta' => __DIR__ . '/../..' . '/includes/Abilities/Content/Delete_Post_Meta.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Cpt_Item' => __DIR__ . '/../..' . '/includes/Abilities/Content/Get_Cpt_Item.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Jet_Engine_Options_Page' => __DIR__ . '/../..' . '/includes/Abilities/Content/Get_Jet_Engine_Options_Page.php',
         'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Page' => __DIR__ . '/../..' . '/includes/Abilities/Content/Get_Page.php',
@@ -465,9 +466,9 @@ class ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitd280e7cb1172c454a799decd5e5a9b79::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit646ed1c1ae6ada33cdc4a5dd325745d9::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit646ed1c1ae6ada33cdc4a5dd325745d9::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit646ed1c1ae6ada33cdc4a5dd325745d9::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -90,6 +90,7 @@ return array(
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Create_Post' => $baseDir . '/includes/Abilities/Content/Create_Post.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Cpt_Item' => $baseDir . '/includes/Abilities/Content/Delete_Cpt_Item.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Post' => $baseDir . '/includes/Abilities/Content/Delete_Post.php',
+    'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Delete_Post_Meta' => $baseDir . '/includes/Abilities/Content/Delete_Post_Meta.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Cpt_Item' => $baseDir . '/includes/Abilities/Content/Get_Cpt_Item.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Jet_Engine_Options_Page' => $baseDir . '/includes/Abilities/Content/Get_Jet_Engine_Options_Page.php',
     'AcrossAI_Abilities_Manager\\Includes\\Abilities\\Content\\Get_Page' => $baseDir . '/includes/Abilities/Content/Get_Page.php',
