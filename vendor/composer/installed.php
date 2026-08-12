@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpboilerplate/acrossai-abilities-manager',
-        'pretty_version' => '0.0.23',
-        'version' => '0.0.23.0',
-        'reference' => 'fb8c7a24832aff57b743650462b744d030d6fb5b',
+        'pretty_version' => '0.0.24',
+        'version' => '0.0.24.0',
+        'reference' => '9590d8c6868626c594b9e2a4717a68ad05066464',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'wpboilerplate/acrossai-abilities-manager' => array(
-            'pretty_version' => '0.0.23',
-            'version' => '0.0.23.0',
-            'reference' => 'fb8c7a24832aff57b743650462b744d030d6fb5b',
+            'pretty_version' => '0.0.24',
+            'version' => '0.0.24.0',
+            'reference' => '9590d8c6868626c594b9e2a4717a68ad05066464',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
