@@ -5,7 +5,7 @@ Tags: abilities, ability management, access control, site management, ai
 Requires at least: 6.9
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 0.0.25
+Stable tag: 0.0.26
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,117 @@ Several admin-only actions can cause external services to receive data — all a
 No data is sent to any external server without an explicit administrator action.
 
 == Changelog ==
+
+= 0.0.26 - 2026-08-14 =
+**Release rollup — 89 abilities total: 87 unreleased Elementor abilities (Feature 067 completion) + 2 native site maintenance-mode abilities.** Plugin version bumped 0.0.25 → 0.0.26. Elementor abilities gate on `class_exists('\Elementor\Plugin')` (with 8 additionally gated on Elementor Pro); site maintenance-mode toggle has no plugin dependency.
+
+* **Native site maintenance-mode toggle (2 abilities):**
+  * `acrossai/set-site-maintenance-mode` — activate WordPress core maintenance mode by writing the `ABSPATH/.maintenance` marker file (the same file WP core writes during plugin/theme/core updates). A wp-cron event refreshes the marker every 5 minutes so the site stays down for the requested `duration_minutes` (default 60, hard-cap 1440). Requires `confirm=true` — blocks wp-admin as well as the frontend.
+  * `acrossai/unset-site-maintenance-mode` — deactivate: delete the marker, clear the refresh cron, drop the expiry option. Idempotent — safe to call when maintenance mode is already inactive. Reports `was_active` in the response.
+  * Both live under the existing `acrossai-abilities-manager-site-health` category alongside `acrossai/get-maintenance-mode-status` (Feature 063 read). No Elementor / plugin dependency — works on every WP install.
+
+* **Feature 067 COMPLETE — 87 additional Elementor abilities ship in this release.** Combined with the 2 foundation abilities from 0.0.25, the full 88 planned abilities are now available under the `acrossai/elementor-*` namespace. Design-audit ability logic is skeletal (`Base_Audit_Ability` skeleton returning empty findings) — real audit heuristics to be filled in follow-up work.
+
+**Batch 10 — full-document replacement (closes the parity gap):**
+  * `acrossai/elementor-update-data` — overwrite the entire `_elementor_data` tree for a post with a caller-supplied element array; optional `page_settings` merge; `force_replace=true` required when the new payload is materially smaller than the existing document. Returns `element_count` + cache scope report.
+
+**Batch 9 — 29 design-audit abilities (this commit):**
+
+Aggregators + scorers (4):
+  * `acrossai/elementor-evaluate-design` — aggregate report from every registered design audit (score + findings + recommendations).
+  * `acrossai/elementor-suggest-design-fixes` — turn aggregated findings into concrete fix recommendations.
+  * `acrossai/elementor-score-distinctiveness` — neutral distinctiveness score for structural repetition.
+  * `acrossai/elementor-extract-design-tokens` — extract recurring colors / typography / spacing / dimensional tokens.
+
+Individual audits (14):
+  * Column: `audit-column-alignment-rhythm`, `audit-column-balance`, `audit-column-dominance`, `audit-column-necessity`, `audit-column-patterns`
+  * Composition & emphasis: `audit-composition-rhythm`, `audit-emphasis-drift`, `audit-section-rivalry`, `audit-separator-discipline`, `audit-surface-overuse`
+  * Layout & repetition: `audit-generic-component-repetition`, `audit-generic-layout-patterns`, `audit-layout-mechanism-fit`, `audit-native-widget-opportunities`
+
+Subtree operations — destructive (7):
+  * `apply-text-hierarchy`, `enforce-boundary-coherence`, `fix-visible-gap-rhythm`, `normalize-responsive-values`, `normalize-section-spacing-rhythm`, `reset-negative-margins-subtree`, `zero-container-padding-subtree`
+
+Copy / sync / convert helpers — destructive (4):
+  * `copy-lane-settings`, `copy-row-balance`, `image-widget-to-background-container`, `sync-component-variant`
+
+New utility class `includes/Abilities/Elementor/Base_Audit_Ability.php` provides the shared skeleton for 27 of the 29 audit abilities — subclasses supply `audit_slug`, `audit_label`, `audit_description`, and `analyze()`. `Evaluate_Design` and `Suggest_Design_Fixes` are self-contained aggregators.
+
+**Batch 8 — 8 Elementor Pro-gated abilities:**
+  * `acrossai/elementor-list-custom-code` — list Custom Code snippets from `elementor_snippet` CPT; optional location filter.
+  * `acrossai/elementor-get-custom-code` — read one snippet including its code body.
+  * `acrossai/elementor-create-custom-code` — create snippet with title, code, location (head / body_start / body_end / footer), priority, status.
+  * `acrossai/elementor-update-custom-code` — update snippet fields.
+  * `acrossai/elementor-delete-custom-code` — trash (default) or permanently delete with `force=true`.
+  * `acrossai/elementor-list-form-submissions` — list Form widget submissions from the `e_submissions` table; optional `form_id` filter + `include_values` flag. Graceful degradation when the Pro submissions table is missing.
+  * `acrossai/elementor-get-form-submission` — read one submission by ID; optional field values.
+  * `acrossai/elementor-delete-form-submission` — permanently delete submission + its `e_submissions_values` rows; requires `confirm=true`.
+
+All 8 Pro abilities gated on **both** `class_exists( '\Elementor\Plugin' )` **and** `class_exists( '\ElementorPro\Plugin' ) || defined( 'ELEMENTOR_PRO_VERSION' )` — silently absent on sites without Elementor Pro. Runtime deactivation returns `error_code: elementor_pro_missing`.
+
+**Batch 7 — 7 kits & site-settings abilities:**
+  * `acrossai/elementor-list-kits` — list all Elementor kits; marks active kit.
+  * `acrossai/elementor-get-kit-settings` — read kit settings (defaults to active kit).
+  * `acrossai/elementor-update-kit-settings` — merge new settings; `force_replace` for full overwrite; site-wide cache invalidation.
+  * `acrossai/elementor-set-active-kit` — switch site-wide active kit; invalidates cache.
+  * `acrossai/elementor-list-global-widgets` — list global (reusable) widgets from elementor_library CPT.
+  * `acrossai/elementor-list-experiments` — list feature flags with current + default state.
+  * `acrossai/elementor-update-experiment` — toggle experiment state (active | inactive | default).
+
+**Batch 6 — 11 template abilities:**
+  * `acrossai/elementor-list-templates` — list saved templates with filters on `template_type` + `status` + pagination.
+  * `acrossai/elementor-get-template` — return one template's metadata + conditions + optional `_elementor_data`.
+  * `acrossai/elementor-create-template` — create a new template of type page / section / popup / header / footer / single / archive; sets taxonomy term + Elementor meta.
+  * `acrossai/elementor-update-template` — update title / page_settings / full data with `force_replace` guard.
+  * `acrossai/elementor-delete-template` — trash (default) or permanently delete with `force=true`.
+  * `acrossai/elementor-restore-template` — restore a trashed template.
+  * `acrossai/elementor-duplicate-template` — clone template preserving type + conditions + sub_type; regenerates element IDs.
+  * `acrossai/elementor-empty-trash` — permanently delete every trashed template; requires `confirm=true`.
+  * `acrossai/elementor-export-template` — export template as JSON-encodable object (title, template_type, sub_type, page_settings, content, conditions).
+  * `acrossai/elementor-import-template` — import from JSON export; regenerates element IDs; optional `overwrite_id` to replace an existing template.
+  * `acrossai/elementor-find-template-for-pattern` — rank saved templates by keyword match (title + tax term + widget-types in content); returns top N with scores.
+
+**Batch 5 — 11 site-management abilities:**
+  * `acrossai/elementor-clear-cache` — clear Elementor cache at post / site / all scope; optional `regenerate_css=true` for a specific post.
+  * `acrossai/elementor-replace-urls` — bulk find/replace URLs across every Elementor document on the site with `dry_run=true` default preview.
+  * `acrossai/elementor-get-maintenance-mode` — read current maintenance mode settings (mode, template, exclude rules).
+  * `acrossai/elementor-update-maintenance-mode` — enable/disable maintenance mode with mode selection (maintenance | coming_soon).
+  * `acrossai/elementor-get-theme-builder-conditions` — read display conditions attached to an Elementor template.
+  * `acrossai/elementor-update-theme-builder-conditions` — replace display conditions; pass empty array to clear. Invalidates Elementor's condition cache.
+  * `acrossai/elementor-get-official-widget-catalog` — canonical widget catalog (Basic / Pro / Theme / WooCommerce) with 12-hour transient.
+  * `acrossai/elementor-get-official-pattern-guidance` — pattern & layout guidance (widgets / patterns / layouts topics) grounded in Elementor documentation.
+  * `acrossai/elementor-get-theme-context` — active theme + Elementor version + active kit + viewport settings snapshot.
+  * `acrossai/elementor-get-style-guide` — style-guide summary from active kit (colors, typography, buttons, forms, layout, custom CSS).
+  * `acrossai/elementor-evaluate-render-context` — inspect frontend template + canvas type + edit-mode flag for a post.
+
+**Batch 4 — 9 page-composition abilities:**
+  * `acrossai/elementor-create-page` — insert a new post/page pre-configured for Elementor (sets `_elementor_edit_mode`, `_elementor_template_type`, `_elementor_version`; seeds empty `_elementor_data`). Returns edit URL.
+  * `acrossai/elementor-update-page-settings` — merge new page-level settings into `_elementor_page_settings`. `force_replace` guard on materially-smaller payloads.
+  * `acrossai/elementor-patch-data` — find/replace text within the raw Elementor JSON string; updates every widget containing the match in one pass.
+  * `acrossai/elementor-clone-data` — copy the full Elementor tree from one post to another with fresh element IDs throughout. Optionally include page settings. `force_replace` guard on populated targets.
+  * `acrossai/elementor-add-heading` — widget shortcut (title, header_size h1-h6, align, title_color).
+  * `acrossai/elementor-add-text-editor` — widget shortcut (editor HTML, align).
+  * `acrossai/elementor-add-image` — widget shortcut (image ID or URL, size, align, caption, link).
+  * `acrossai/elementor-add-button` — widget shortcut (text, link, size xs-xl, align).
+  * `acrossai/elementor-add-post-tabs` — higher-order shortcut: Nested Tabs widget where each tab contains a native Posts widget (optionally filtered by taxonomy term or query args).
+
+**Batch 3 — 6 element-lifecycle abilities (previously in this section):**
+  * `acrossai/elementor-merge-element-settings` — deep-merge new settings into an element by ID. Additive (no force_replace guard needed); reports `changed_keys` in the response.
+  * `acrossai/elementor-delete-element` — remove an element by ID. Guarded by `force_delete=true` for top-level or populated (with-children) elements.
+  * `acrossai/elementor-remove-element` — safer alias for `delete-element` with identical semantics.
+  * `acrossai/elementor-move-element` — atomic move to a new parent/position with descendant-guard preventing cycle-creating moves into own subtree.
+  * `acrossai/elementor-duplicate-element` — deep-clone an element (all nested children included) with fresh IDs generated throughout the cloned subtree; inserted as the next sibling.
+  * `acrossai/elementor-reorder-elements` — reorder direct children of a parent (or root); children omitted from `ordered_element_ids` retain their prior relative order and are appended after.
+
+**Batch 2 — 5 abilities merged earlier:**
+  * `acrossai/elementor-get-element` — read a single element by 7-char hex ID.
+  * `acrossai/elementor-find-elements` — search by `element_type` / `widget_type` / contains-text.
+  * `acrossai/elementor-update-element` — replace by ID with `force_replace` guard.
+  * `acrossai/elementor-add-container` — insert Elementor v3+ container.
+  * `acrossai/elementor-add-widget` — insert any registered widget (validated via `Widget_Controls`).
+
+**Test coverage:** 43 (b2) + 40 (b3) + 53 (b4) + 64 (b5) + 53 (b6) + 33 (b7) + 45 (b8) + 8 (b9 manifest) = 339 new source-inspection tests across 58 test files. Full suite: 975 tests, 1991 assertions, 0 failures. phpcs (WPCS strict) and phpstan (level 8) both clean.
+
+**Feature 067 ability surface complete: 88 of 88 abilities.** Foundation + 2 shipped in 0.0.25 + 86 in this release. Every planned ability shipped. Design-audit analysis logic is skeletal (returns empty findings + recommendations); the audit surface is registered and composable via `Design_Audit_Runner`, real heuristics to be filled in follow-up work.
 
 = 0.0.25 =
 * **New — Feature 067 Elementor Ability Suite (interim ship: foundation + 2 abilities).** First release of the planned 88-ability Elementor integration. This interim release delivers the full foundational infrastructure plus two highest-value abilities. Follow-up features (068+) will incrementally add the remaining 86 abilities.

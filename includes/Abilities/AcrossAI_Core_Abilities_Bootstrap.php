@@ -368,6 +368,9 @@ final class AcrossAI_Core_Abilities_Bootstrap {
 		new SiteHealth\Get_Site_Maintenance_Report();
 		// Feature 063 — Maintenance-mode status read.
 		new SiteHealth\Get_Maintenance_Mode_Status();
+		// Site maintenance-mode toggle (write) — native WP-core .maintenance marker.
+		new SiteHealth\Set_Site_Maintenance_Mode();
+		new SiteHealth\Unset_Site_Maintenance_Mode();
 		new Plugins\Get_Plugin_Lifecycle_Context();
 		new Themes\Get_Theme_Lifecycle_Context();
 		// Feature 063 — Theme mods introspection.
@@ -412,6 +415,10 @@ final class AcrossAI_Core_Abilities_Bootstrap {
 		add_action( FileManager\Upload_Zip_Backup::CHUNK_SWEEP_HOOK, array( FileManager\Upload_Zip_Backup::class, 'sweep_chunk_sessions' ) );
 		FileManager\Upload_Zip_Backup::register_sweep_cron();
 
+		// Site maintenance-mode toggle — 5-min cron schedule + refresh callback.
+		add_filter( 'cron_schedules', array( SiteHealth\Set_Site_Maintenance_Mode::class, 'register_cron_schedule' ) );
+		add_action( SiteHealth\Set_Site_Maintenance_Mode::CRON_HOOK, array( SiteHealth\Set_Site_Maintenance_Mode::class, 'refresh_marker' ) );
+
 		// Feature 067 — Elementor ability suite (up to 88 abilities under
 		// acrossai/elementor-*). Gated on Elementor presence; the Pro-only
 		// subset (Custom Code CRUD + Form Submissions) is additionally gated
@@ -437,6 +444,96 @@ final class AcrossAI_Core_Abilities_Bootstrap {
 		new Elementor\Get_Widget_Controls();
 		// Group 1 — document / element operations.
 		new Elementor\Get_Data();
+		new Elementor\Get_Element();
+		new Elementor\Find_Elements();
+		new Elementor\Update_Element();
+		new Elementor\Add_Container();
+		new Elementor\Add_Widget();
+		new Elementor\Merge_Element_Settings();
+		new Elementor\Delete_Element();
+		new Elementor\Remove_Element();
+		new Elementor\Move_Element();
+		new Elementor\Duplicate_Element();
+		new Elementor\Reorder_Elements();
+		// Document-scoped ops.
+		new Elementor\Create_Page();
+		new Elementor\Update_Page_Settings();
+		new Elementor\Update_Data();
+		new Elementor\Patch_Data();
+		new Elementor\Clone_Data();
+		// Widget shortcuts.
+		new Elementor\Add_Heading();
+		new Elementor\Add_Text_Editor();
+		new Elementor\Add_Image();
+		new Elementor\Add_Button();
+		new Elementor\Add_Post_Tabs();
+		// System & maintenance.
+		new Elementor\Clear_Cache();
+		new Elementor\Replace_Urls();
+		new Elementor\Get_Maintenance_Mode();
+		new Elementor\Update_Maintenance_Mode();
+		// Theme Builder.
+		new Elementor\Get_Theme_Builder_Conditions();
+		new Elementor\Update_Theme_Builder_Conditions();
+		// Discovery / guidance.
+		new Elementor\Get_Official_Widget_Catalog();
+		new Elementor\Get_Official_Pattern_Guidance();
+		new Elementor\Get_Theme_Context();
+		new Elementor\Get_Style_Guide();
+		new Elementor\Evaluate_Render_Context();
+		// Templates (Group 4 — full CRUD).
+		new Elementor\List_Templates();
+		new Elementor\Get_Template();
+		new Elementor\Create_Template();
+		new Elementor\Update_Template();
+		new Elementor\Delete_Template();
+		new Elementor\Restore_Template();
+		new Elementor\Duplicate_Template();
+		new Elementor\Empty_Trash();
+		new Elementor\Export_Template();
+		new Elementor\Import_Template();
+		new Elementor\Find_Template_For_Pattern();
+		// Kits & site settings.
+		new Elementor\List_Kits();
+		new Elementor\Get_Kit_Settings();
+		new Elementor\Update_Kit_Settings();
+		new Elementor\Set_Active_Kit();
+		new Elementor\List_Global_Widgets();
+		new Elementor\List_Experiments();
+		new Elementor\Update_Experiment();
+		// Design audits — aggregators + scorers.
+		new Elementor\Evaluate_Design();
+		new Elementor\Suggest_Design_Fixes();
+		new Elementor\Score_Distinctiveness();
+		new Elementor\Extract_Design_Tokens();
+		// Design audits — 14 audit-* abilities.
+		new Elementor\Audit_Column_Alignment_Rhythm();
+		new Elementor\Audit_Column_Balance();
+		new Elementor\Audit_Column_Dominance();
+		new Elementor\Audit_Column_Necessity();
+		new Elementor\Audit_Column_Patterns();
+		new Elementor\Audit_Composition_Rhythm();
+		new Elementor\Audit_Emphasis_Drift();
+		new Elementor\Audit_Generic_Component_Repetition();
+		new Elementor\Audit_Generic_Layout_Patterns();
+		new Elementor\Audit_Layout_Mechanism_Fit();
+		new Elementor\Audit_Native_Widget_Opportunities();
+		new Elementor\Audit_Section_Rivalry();
+		new Elementor\Audit_Separator_Discipline();
+		new Elementor\Audit_Surface_Overuse();
+		// Design audits — 7 subtree operations.
+		new Elementor\Apply_Text_Hierarchy();
+		new Elementor\Enforce_Boundary_Coherence();
+		new Elementor\Fix_Visible_Gap_Rhythm();
+		new Elementor\Normalize_Responsive_Values();
+		new Elementor\Normalize_Section_Spacing_Rhythm();
+		new Elementor\Reset_Negative_Margins_Subtree();
+		new Elementor\Zero_Container_Padding_Subtree();
+		// Design audits — 4 copy/sync/convert helpers.
+		new Elementor\Copy_Lane_Settings();
+		new Elementor\Copy_Row_Balance();
+		new Elementor\Image_Widget_To_Background_Container();
+		new Elementor\Sync_Component_Variant();
 	}
 
 	/**
@@ -445,7 +542,15 @@ final class AcrossAI_Core_Abilities_Bootstrap {
 	 * @return void
 	 */
 	private function register_elementor_pro_abilities(): void {
-		// Ability instantiations added incrementally per Feature 067 Phase 13
-		// of tasks.md (Custom Code CRUD + Form Submissions).
+		// Custom Code CRUD (elementor_snippet CPT).
+		new Elementor\List_Custom_Code();
+		new Elementor\Get_Custom_Code();
+		new Elementor\Create_Custom_Code();
+		new Elementor\Update_Custom_Code();
+		new Elementor\Delete_Custom_Code();
+		// Form Submissions (Elementor Pro's e_submissions table).
+		new Elementor\List_Form_Submissions();
+		new Elementor\Get_Form_Submission();
+		new Elementor\Delete_Form_Submission();
 	}
 }
