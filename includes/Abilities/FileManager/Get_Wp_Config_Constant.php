@@ -51,11 +51,11 @@ class Get_Wp_Config_Constant extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-wp-config-constant',
+			'name' => 'file-manager/get-wp-config-constant',
 			'args' => array(
 				'label'               => __( 'Get wp-config Constant', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Return the value of a named PHP constant (typically defined in wp-config.php). Refuses to disclose auth keys, salts, or DB_PASSWORD.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -87,7 +87,7 @@ class Get_Wp_Config_Constant extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'wp-config',
 						'sub_group_label' => __( 'WP Config', 'acrossai-abilities-manager' ),
 					),
@@ -113,6 +113,10 @@ class Get_Wp_Config_Constant extends Ability_Definition {
 	 * @return array
 	 */
 	public function execute( array $input = array() ): array {
+		// Feature 091 note: this ability reads the RUNTIME PHP constant table
+		// via defined()/constant(). It performs no filesystem I/O, so the
+		// WP_Filesystem migration is a no-op for this class — no
+		// Wp_Filesystem_Init call is needed.
 		$constant = isset( $input['constant'] ) ? sanitize_text_field( (string) $input['constant'] ) : '';
 
 		if ( '' === $constant ) {

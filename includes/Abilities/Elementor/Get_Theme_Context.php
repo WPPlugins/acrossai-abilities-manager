@@ -25,11 +25,11 @@ class Get_Theme_Context extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/elementor-get-theme-context',
+			'name' => 'elementor/get-theme-context',
 			'args' => array(
 				'label'               => __( 'Get Elementor Theme Context', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Return the active theme, Elementor version, active kit, and viewport settings — foundation snapshot used by other design abilities.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-elementor',
+				'category'            => 'acrossai-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' );
@@ -57,9 +57,9 @@ class Get_Theme_Context extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
-						'sub_group'       => 'elementor',
-						'sub_group_label' => __( 'Elementor', 'acrossai-abilities-manager' ),
+						'tab_group'       => 'elementor',
+						'sub_group'       => 'elementor-guidance',
+						'sub_group_label' => __( 'Discovery & Guidance', 'acrossai-abilities-manager' ),
 					),
 					'show_in_rest' => true,
 					'mcp'          => array( 'public' => false, 'type' => 'tool' ),

@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Database;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Utilities\Database_Format_Validator;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Insert_Db_Row extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/insert-db-row',
+			'name' => 'database/insert-db-row',
 			'args' => array(
 				'label'               => __( 'Insert Row', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Inserts a single row into a database table using $wpdb->insert() (values are auto-escaped). Not idempotent — each call adds a new row.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-database',
+				'category'            => 'acrossai-database',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -50,14 +51,8 @@ class Insert_Db_Row extends Ability_Definition {
 							'type'        => 'object',
 							'description' => __( 'Alias for "data". If both are provided, "data" wins.', 'acrossai-abilities-manager' ),
 						),
-						'format' => array(
-							'type'        => 'array',
-							'items'       => array(
-								'type' => 'string',
-								'enum' => array( '%s', '%d', '%f' ),
-							),
-							// phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- %s/%d/%f are wpdb::prepare format specifiers, not printf substitutions.
-							'description' => __( 'Optional format per column (%s string, %d integer, %f float). Defaults to %s for each column.', 'acrossai-abilities-manager' ),
+						'format' => Database_Format_Validator::schema(
+							__( 'Optional format per column. Arrays follow data key order; object keys name columns and omitted columns use the default string format. Numeric formats require compatible values.', 'acrossai-abilities-manager' )
 						),
 					),
 					'allOf'                => array(
@@ -131,6 +126,30 @@ class Insert_Db_Row extends Ability_Definition {
 				'insert_id'     => 0,
 				'rows_affected' => 0,
 				'message'       => __( 'data (or its alias "values") must be a non-empty object.', 'acrossai-abilities-manager' ),
+			);
+		}
+
+		$unsafe_column = Database_Format_Validator::unsafe_column( $data );
+		if ( null !== $unsafe_column ) {
+			return array(
+				'success'       => false,
+				'insert_id'     => 0,
+				'rows_affected' => 0,
+				'message'       => sprintf(
+					/* translators: %s: the rejected column name. */
+					__( 'Column name "%s" is not allowed: column names may contain only letters, numbers and underscores. This prevents a crafted name from altering the SQL $wpdb builds.', 'acrossai-abilities-manager' ),
+					$unsafe_column
+				),
+			);
+		}
+
+		$format = Database_Format_Validator::normalize( $data, $format );
+		if ( false === $format ) {
+			return array(
+				'success'       => false,
+				'insert_id'     => 0,
+				'rows_affected' => 0,
+				'message'       => __( 'format keys must name data columns and numeric placeholders must match numeric values.', 'acrossai-abilities-manager' ),
 			);
 		}
 

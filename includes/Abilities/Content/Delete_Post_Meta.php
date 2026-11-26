@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Content;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Protected_Post_Types;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,11 +29,11 @@ class Delete_Post_Meta extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/delete-post-meta',
+			'name' => 'content/delete-post-meta',
 			'args' => array(
 				'label'               => __( 'Delete Post Meta', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Delete a post meta row via delete_post_meta(). If a value is supplied, only rows matching that value are removed; otherwise every row for the given key is removed.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-content',
+				'category'            => 'acrossai-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -43,6 +44,11 @@ class Delete_Post_Meta extends Ability_Definition {
 						'post_id'    => array(
 							'type'    => 'integer',
 							'minimum' => 1,
+						),
+						'allow_protected_post_type' => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'Write anyway when the post type belongs to a plugin that keeps derived data elsewhere. The response states what was bypassed.', 'acrossai-abilities-manager' ),
 						),
 						'key'        => array( 'type' => 'string' ),
 						'meta_key'   => array(
@@ -73,6 +79,11 @@ class Delete_Post_Meta extends Ability_Definition {
 					'type'                 => 'object',
 					'properties'           => array(
 						'success' => array( 'type' => 'boolean' ),
+						'blocked_reason' => array( 'type' => 'string' ),
+						'post_type'      => array( 'type' => 'string' ),
+						'writes'         => array( 'type' => 'string' ),
+						'use_instead'    => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
+						'warnings'       => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
 						'deleted' => array( 'type' => 'boolean' ),
 						'message' => array( 'type' => 'string' ),
 					),
@@ -81,7 +92,7 @@ class Delete_Post_Meta extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'content',
 						'sub_group'       => 'posts',
 						'sub_group_label' => __( 'Posts', 'acrossai-abilities-manager' ),
 					),
@@ -117,6 +128,21 @@ class Delete_Post_Meta extends Ability_Definition {
 				'message' => __( 'Post not found.', 'acrossai-abilities-manager' ),
 			);
 		}
+
+		/*
+		 * Feature 120 — a meta write is exactly the case that costs money: it is where a plugin like
+		 * WooCommerce keeps the values it derives others from. Measured: writing `_regular_price`
+		 * here leaves `_price` and the product lookup table on the OLD price, and saving the product
+		 * correctly afterwards does not repair it, because WooCommerce sees the meta already changed
+		 * and registers no change at all.
+		 */
+		$assessment = Protected_Post_Types::assess( (string) get_post_type( $post_id ), true );
+
+		if ( $assessment['blocked'] && empty( $input['allow_protected_post_type'] ) ) {
+			return Protected_Post_Types::refusal( $assessment['verdict'] );
+		}
+
+		$warnings = Protected_Post_Types::warnings_for( $assessment['verdict'] );
 		if ( '' === $key ) {
 			return array(
 				'success' => false,
@@ -133,6 +159,7 @@ class Delete_Post_Meta extends Ability_Definition {
 
 		return array(
 			'success' => true,
+			'warnings' => $warnings,
 			'deleted' => (bool) $deleted,
 			/* translators: 1: meta key, 2: post ID */
 			'message' => sprintf( __( 'Deleted meta "%1$s" on post #%2$d.', 'acrossai-abilities-manager' ), $key, $post_id ),

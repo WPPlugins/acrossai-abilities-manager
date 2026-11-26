@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Comments;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Update_Comment_Meta extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-comment-meta',
+			'name' => 'comments/update-comment-meta',
 			'args' => array(
 				'label'               => __( 'Update Comment Meta', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Write meta values on a comment via POST /wp/v2/comments/{id} with a meta object. Only keys registered with register_meta show_in_rest=true accept writes.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-comments',
+				'category'            => 'acrossai-comments',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -46,6 +47,7 @@ class Update_Comment_Meta extends Ability_Definition {
 							'type'        => 'object',
 							'description' => __( 'Object of meta keys → values to write.', 'acrossai-abilities-manager' ),
 						),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'id', 'meta' ),
 					'additionalProperties' => false,
@@ -62,7 +64,7 @@ class Update_Comment_Meta extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'comments',
+						'tab_group'       => 'content',
 						'sub_group'       => 'meta',
 						'sub_group_label' => __( 'Meta', 'acrossai-abilities-manager' ),
 					),
@@ -76,6 +78,7 @@ class Update_Comment_Meta extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => true,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -110,7 +113,7 @@ class Update_Comment_Meta extends Ability_Definition {
 				continue;
 			}
 			$sanitized = sanitize_meta( $key, $value, 'comment' );
-			update_comment_meta( $id, $key, wp_slash( $sanitized ) );
+			update_comment_meta( $id, $key, Slash_Input::slash( $sanitized, $input ) );
 		}
 
 		return array(

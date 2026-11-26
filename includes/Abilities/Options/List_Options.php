@@ -28,11 +28,11 @@ class List_Options extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/list-options',
+			'name' => 'options/list-options',
 			'args' => array(
 				'label'               => __( 'List Options', 'acrossai-abilities-manager' ),
 				'description'         => __( 'List wp_options rows. Defaults to names + autoload only; pass include_values=true to embed truncated option values.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-options',
+				'category'            => 'acrossai-options',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -74,7 +74,7 @@ class List_Options extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'configuration',
 						'sub_group'       => 'search',
 						'sub_group_label' => __( 'Search', 'acrossai-abilities-manager' ),
 					),
@@ -89,6 +89,22 @@ class List_Options extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * Feature 095 follow-up — hint that known-name reads should skip the
+	 * enumeration entirely.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'   => 'options/get-option',
+				'reason' => __( 'If you already know the option name, a targeted get-option read is far cheaper than enumerating every option in wp_options. List is for discovery; get is for retrieval.', 'acrossai-abilities-manager' ),
+				'saves'  => __( '~15-30x fewer tokens for known-name reads', 'acrossai-abilities-manager' ),
 			),
 		);
 	}

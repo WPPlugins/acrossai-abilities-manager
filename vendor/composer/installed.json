@@ -2,24 +2,24 @@
     "packages": [
         {
             "name": "acrossai-co/main-menu",
-            "version": "0.0.33",
-            "version_normalized": "0.0.33.0",
+            "version": "0.0.38",
+            "version_normalized": "0.0.38.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/acrossai-co/main-menu.git",
-                "reference": "e17e1e86bff8037b81df24b6bde5e2bd5e127a66"
+                "url": "https://github.com/acrossaico/main-menu.git",
+                "reference": "42ec9db7054afe6deb2fefe650ea33a963adfa56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/acrossai-co/main-menu/zipball/e17e1e86bff8037b81df24b6bde5e2bd5e127a66",
-                "reference": "e17e1e86bff8037b81df24b6bde5e2bd5e127a66",
+                "url": "https://api.github.com/repos/acrossaico/main-menu/zipball/42ec9db7054afe6deb2fefe650ea33a963adfa56",
+                "reference": "42ec9db7054afe6deb2fefe650ea33a963adfa56",
                 "shasum": ""
             },
             "require": {
-                "automattic/jetpack-autoloader": "^5.0",
+                "automattic/jetpack-autoloader": "^6.0",
                 "php": ">=8.1"
             },
-            "time": "2026-08-10T18:03:14+00:00",
+            "time": "2026-11-02T21:44:32+00:00",
             "type": "library",
             "extra": {
                 "wp-requires": "6.0",
@@ -37,43 +37,42 @@
             ],
             "description": "AcrossAI Admin Dashboard — parent menu, shared Settings page (Settings API, flat or tabbed), and reusable Tabs base for other admin screens.",
             "support": {
-                "issues": "https://github.com/acrossai-co/main-menu/issues",
-                "source": "https://github.com/acrossai-co/main-menu/tree/0.0.33"
+                "issues": "https://github.com/acrossaico/main-menu/issues",
+                "source": "https://github.com/acrossaico/main-menu/tree/0.0.38"
             },
             "install-path": "../acrossai-co/main-menu"
         },
         {
             "name": "automattic/jetpack-autoloader",
-            "version": "v5.0.21",
-            "version_normalized": "5.0.21.0",
+            "version": "v6.0.2",
+            "version_normalized": "6.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Automattic/jetpack-autoloader.git",
-                "reference": "07b6e0d9b5f948659ce8503140551d5758865a3c"
+                "reference": "18acbf9d5231961f7bcda63b9f12bef42dc4dcd8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/07b6e0d9b5f948659ce8503140551d5758865a3c",
-                "reference": "07b6e0d9b5f948659ce8503140551d5758865a3c",
+                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/18acbf9d5231961f7bcda63b9f12bef42dc4dcd8",
+                "reference": "18acbf9d5231961f7bcda63b9f12bef42dc4dcd8",
                 "shasum": ""
             },
             "require": {
                 "composer-plugin-api": "^2.2",
-                "php": ">=7.2"
+                "php": ">=7.4"
             },
             "require-dev": {
-                "automattic/phpunit-select-config": "^1.0.9",
+                "automattic/phpunit-select-config": "^1.0.12",
                 "composer/composer": "^2.2",
                 "yoast/phpunit-polyfills": "^4.0.0"
             },
-            "time": "2026-07-13T23:33:42+00:00",
+            "time": "2026-10-20T16:01:49+00:00",
             "type": "composer-plugin",
             "extra": {
                 "class": "Automattic\\Jetpack\\Autoloader\\CustomAutoloaderPlugin",
-                "autotagger": true,
                 "mirror-repo": "Automattic/jetpack-autoloader",
                 "branch-alias": {
-                    "dev-trunk": "5.0.x-dev"
+                    "dev-trunk": "6.0.x-dev"
                 },
                 "changelogger": {
                     "link-template": "https://github.com/Automattic/jetpack-autoloader/compare/v${old}...v${new}"
@@ -105,7 +104,7 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v5.0.21"
+                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v6.0.2"
             },
             "install-path": "../automattic/jetpack-autoloader"
         },
@@ -170,21 +169,21 @@
         },
         {
             "name": "wpboilerplate/wpb-access-control",
-            "version": "v3.1.0",
-            "version_normalized": "3.1.0.0",
+            "version": "v3.2.0",
+            "version_normalized": "3.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WPBoilerplate/wpb-access-control.git",
-                "reference": "2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9"
+                "reference": "b019a804d105a50c0d5a0ededf9f1a22b195c7cb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WPBoilerplate/wpb-access-control/zipball/2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9",
-                "reference": "2e8f9560a0ae2f594e01510c1cbc17112bdfe3a9",
+                "url": "https://api.github.com/repos/WPBoilerplate/wpb-access-control/zipball/b019a804d105a50c0d5a0ededf9f1a22b195c7cb",
+                "reference": "b019a804d105a50c0d5a0ededf9f1a22b195c7cb",
                 "shasum": ""
             },
             "require": {
-                "automattic/jetpack-autoloader": "^5.0",
+                "automattic/jetpack-autoloader": "^6.0",
                 "berlindb/core": "^3.0",
                 "php": ">=8.1"
             },
@@ -192,7 +191,7 @@
                 "brain/monkey": "^2.6",
                 "phpunit/phpunit": "^9.6"
             },
-            "time": "2026-08-08T08:57:32+00:00",
+            "time": "2026-10-07T18:03:59+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

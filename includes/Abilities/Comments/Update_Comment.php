@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Comments;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Update_Comment extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-comment',
+			'name' => 'comments/update-comment',
 			'args' => array(
 				'label'               => __( 'Update Comment', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Update a comment via POST /wp/v2/comments/{id}. Only the supplied fields are touched.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-comments',
+				'category'            => 'acrossai-comments',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -47,6 +48,7 @@ class Update_Comment extends Ability_Definition {
 						'author_name'  => array( 'type' => 'string' ),
 						'author_email' => array( 'type' => 'string' ),
 						'author_url'   => array( 'type' => 'string' ),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'id' ),
 					'additionalProperties' => false,
@@ -63,7 +65,7 @@ class Update_Comment extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'comments',
+						'tab_group'       => 'content',
 						'sub_group'       => 'manage',
 						'sub_group_label' => __( 'Manage', 'acrossai-abilities-manager' ),
 					),
@@ -77,6 +79,7 @@ class Update_Comment extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => true,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -128,7 +131,7 @@ class Update_Comment extends Ability_Definition {
 			);
 		}
 
-		$result = wp_update_comment( wp_slash( $data ), true );
+		$result = wp_update_comment( Slash_Input::slash( $data, $input ), true );
 		if ( is_wp_error( $result ) || false === $result ) {
 			return Comment_Formatter::error_from(
 				$result,

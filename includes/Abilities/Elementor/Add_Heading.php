@@ -25,11 +25,11 @@ class Add_Heading extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/elementor-add-heading',
+			'name' => 'elementor/add-heading',
 			'args' => array(
 				'label'               => __( 'Add Elementor Heading', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Insert an Elementor heading widget with title, header size (h1-h6), alignment, and colour.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-elementor',
+				'category'            => 'acrossai-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' );
@@ -63,9 +63,9 @@ class Add_Heading extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
-						'sub_group'       => 'elementor',
-						'sub_group_label' => __( 'Elementor', 'acrossai-abilities-manager' ),
+						'tab_group'       => 'elementor',
+						'sub_group'       => 'elementor-elements',
+						'sub_group_label' => __( 'Elements & Widgets', 'acrossai-abilities-manager' ),
 					),
 					'show_in_rest' => true,
 					'mcp'          => array( 'public' => false, 'type' => 'tool' ),

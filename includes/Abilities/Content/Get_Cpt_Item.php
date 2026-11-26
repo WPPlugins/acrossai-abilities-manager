@@ -26,11 +26,11 @@ class Get_Cpt_Item extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-cpt-item',
+			'name' => 'content/get-cpt-item',
 			'args' => array(
 				'label'               => __( 'Get CPT Item', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Fetch a custom post type record by ID. post_type is required and must match the post.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-content',
+				'category'            => 'acrossai-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -59,7 +59,7 @@ class Get_Cpt_Item extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'content',
 						'sub_group'       => 'cpt',
 						'sub_group_label' => __( 'Custom Post Types', 'acrossai-abilities-manager' ),
 					),
@@ -74,6 +74,22 @@ class Get_Cpt_Item extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * Feature 095 follow-up — hint that block-structure lookups are far cheaper
+	 * via the outline ability than fetching the whole CPT item.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'   => 'blocks/outline-post-blocks',
+				'reason' => __( 'If you only need the block structure or want to locate a specific block, outline returns paths + short text previews without the full post_content — kilobytes instead of hundreds.', 'acrossai-abilities-manager' ),
+				'saves'  => __( '~20x fewer tokens on a 97 KB body', 'acrossai-abilities-manager' ),
 			),
 		);
 	}

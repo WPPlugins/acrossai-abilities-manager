@@ -26,11 +26,11 @@ class Get_Style_Guide extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/elementor-get-style-guide',
+			'name' => 'elementor/get-style-guide',
 			'args' => array(
 				'label'               => __( 'Get Elementor Style Guide', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Build a style-guide summary from the active Elementor kit: global colors, typography, buttons, form defaults, layout, custom CSS.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-elementor',
+				'category'            => 'acrossai-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' );
@@ -63,9 +63,9 @@ class Get_Style_Guide extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
-						'sub_group'       => 'elementor',
-						'sub_group_label' => __( 'Elementor', 'acrossai-abilities-manager' ),
+						'tab_group'       => 'elementor',
+						'sub_group'       => 'elementor-guidance',
+						'sub_group_label' => __( 'Discovery & Guidance', 'acrossai-abilities-manager' ),
 					),
 					'show_in_rest' => true,
 					'mcp'          => array( 'public' => false, 'type' => 'tool' ),

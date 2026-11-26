@@ -11,6 +11,9 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\FileManager;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Path_Allowlist_Guard;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Secret_Redactor;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Wp_Filesystem_Init;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +29,11 @@ class Read_Debug_Log extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/read-debug-log',
+			'name' => 'file-manager/read-debug-log',
 			'args' => array(
 				'label'               => __( 'Read Debug Log', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Returns the contents of wp-content/debug.log. Use the lines parameter to limit output to the last N lines.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -51,17 +54,22 @@ class Read_Debug_Log extends Ability_Definition {
 				'output_schema'       => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'success' => array( 'type' => 'boolean' ),
-						'content' => array( 'type' => 'string' ),
-						'size'    => array( 'type' => 'integer' ),
-						'message' => array( 'type' => 'string' ),
+						'success'         => array( 'type' => 'boolean' ),
+						'content'         => array( 'type' => 'string' ),
+						'size'            => array( 'type' => 'integer' ),
+						'redacted'        => array( 'type' => 'boolean' ),
+						'redaction_count' => array( 'type' => 'integer' ),
+						'message'         => array( 'type' => 'string' ),
+						'blocked_reason'  => array( 'type' => 'string' ),
+						'allowed_roots'   => array( 'type' => 'array' ),
+						'path'            => array( 'type' => 'string' ),
 					),
 					'required'             => array( 'success' ),
 					'additionalProperties' => false,
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'debug',
 						'sub_group_label' => __( 'Debug', 'acrossai-abilities-manager' ),
 					),
@@ -87,9 +95,21 @@ class Read_Debug_Log extends Ability_Definition {
 	 * @return array
 	 */
 	public function execute( array $input = array() ): array {
+		$blocked = Wp_Filesystem_Init::blocked_response();
+		if ( null !== $blocked ) {
+			return $blocked;
+		}
+		$fs = Wp_Filesystem_Init::get();
+
 		$log_path = WP_CONTENT_DIR . '/debug.log';
 
-		if ( ! is_file( $log_path ) ) {
+		// Feature 092: admin-controlled read allowlist gate.
+		$blocked = Path_Allowlist_Guard::blocked_read_response( $log_path );
+		if ( null !== $blocked ) {
+			return $blocked;
+		}
+
+		if ( ! $fs->is_file( $log_path ) ) {
 			$logging_on = ( defined( 'WP_DEBUG_LOG' ) && \WP_DEBUG_LOG ) && ( defined( 'WP_DEBUG' ) && \WP_DEBUG );
 			$reason     = $logging_on
 				? __( 'No entries have been written yet.', 'acrossai-abilities-manager' )
@@ -101,7 +121,7 @@ class Read_Debug_Log extends Ability_Definition {
 			);
 		}
 
-		$content = file_get_contents( $log_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$content = $fs->get_contents( $log_path );
 
 		if ( false === $content ) {
 			return array(
@@ -117,10 +137,15 @@ class Read_Debug_Log extends Ability_Definition {
 			$content   = implode( "\n", array_slice( $all_lines, -$lines ) );
 		}
 
+		// Feature 092: scrub secrets from the returned log content.
+		$scrubbed = Secret_Redactor::scrub( $content );
+
 		return array(
-			'success' => true,
-			'content' => $content,
-			'size'    => strlen( $content ),
+			'success'         => true,
+			'content'         => $scrubbed['text'],
+			'size'            => strlen( $scrubbed['text'] ),
+			'redacted'        => $scrubbed['redacted'],
+			'redaction_count' => $scrubbed['redaction_count'],
 		);
 	}
 }

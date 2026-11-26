@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Menus;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Update_Menu_Item extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-menu-item',
+			'name' => 'menus/update-menu-item',
 			'args' => array(
 				'label'               => __( 'Update Menu Item', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Update a menu item via POST /wp/v2/menu-items/{id}. Only the supplied fields are touched.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-menus',
+				'category'            => 'acrossai-menus',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -60,6 +61,7 @@ class Update_Menu_Item extends Ability_Definition {
 							'type'  => 'array',
 							'items' => array( 'type' => 'string' ),
 						),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'id' ),
 					'additionalProperties' => false,
@@ -76,7 +78,7 @@ class Update_Menu_Item extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'menu-items',
 						'sub_group_label' => __( 'Menu Items', 'acrossai-abilities-manager' ),
 					),
@@ -90,6 +92,7 @@ class Update_Menu_Item extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => true,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -155,7 +158,7 @@ class Update_Menu_Item extends Ability_Definition {
 
 		$args = Create_Menu_Item::build_item_args( (string) $merged['title'], $merged );
 
-		$result = wp_update_nav_menu_item( $menu_id, $id, wp_slash( $args ) );
+		$result = wp_update_nav_menu_item( $menu_id, $id, Slash_Input::slash( $args, $input ) );
 		if ( is_wp_error( $result ) || 0 === $result ) {
 			return Menu_Formatter::error_from(
 				$result,

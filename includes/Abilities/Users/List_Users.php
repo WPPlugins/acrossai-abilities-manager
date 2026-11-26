@@ -83,11 +83,11 @@ class List_Users extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/list-users',
+			'name' => 'users/list-users',
 			'args' => array(
 				'label'               => __( 'List Users', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Run a WP_User_Query with full parameter support: role filters, include/exclude IDs, multisite blog scope, search, pagination (number/paged/offset), ordering, date_query, meta_query, has_published_posts, and field selection. Returns paginated results with total counts. Defaults to 50 users per page, ordered by ID ascending.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-users',
+				'category'            => 'acrossai-users',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -268,6 +268,22 @@ class List_Users extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * Feature 095 follow-up — hint that known-ID reads should skip the
+	 * pagination entirely.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'   => 'users/get-user',
+				'reason' => __( 'If you already know the user ID, a targeted get-user read is far cheaper than paging through every user.', 'acrossai-abilities-manager' ),
+				'saves'  => __( '~10-20x fewer tokens for known-ID reads', 'acrossai-abilities-manager' ),
 			),
 		);
 	}

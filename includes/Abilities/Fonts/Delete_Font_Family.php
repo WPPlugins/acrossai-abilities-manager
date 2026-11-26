@@ -30,11 +30,11 @@ class Delete_Font_Family extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/delete-font-family',
+			'name' => 'fonts/delete-font-family',
 			'args' => array(
 				'label'               => __( 'Delete Font Family', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Permanently delete a Font Library font family and all of its child font faces. Trash is not supported for font CPTs — deletion is immediate.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-fonts',
+				'category'            => 'acrossai-fonts',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -64,7 +64,7 @@ class Delete_Font_Family extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'font-families',
 						'sub_group_label' => __( 'Font Families', 'acrossai-abilities-manager' ),
 					),

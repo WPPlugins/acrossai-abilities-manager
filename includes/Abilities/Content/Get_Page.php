@@ -26,11 +26,11 @@ class Get_Page extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-page',
+			'name' => 'content/get-page',
 			'args' => array(
 				'label'               => __( 'Get Page', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Fetch a single page by ID via get_post(); errors if the post is not of type "page".', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-content',
+				'category'            => 'acrossai-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -58,7 +58,7 @@ class Get_Page extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'content',
 						'sub_group'       => 'pages',
 						'sub_group_label' => __( 'Pages', 'acrossai-abilities-manager' ),
 					),
@@ -73,6 +73,22 @@ class Get_Page extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * Feature 095 follow-up — hint that block-structure lookups are far cheaper
+	 * via the outline ability than fetching the whole page.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'   => 'blocks/outline-post-blocks',
+				'reason' => __( 'If you only need the block structure or want to locate a specific block, outline returns paths + short text previews without the full post_content — kilobytes instead of hundreds.', 'acrossai-abilities-manager' ),
+				'saves'  => __( '~20x fewer tokens on a 97 KB page', 'acrossai-abilities-manager' ),
 			),
 		);
 	}

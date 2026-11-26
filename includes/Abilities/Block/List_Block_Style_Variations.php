@@ -37,11 +37,11 @@ class List_Block_Style_Variations extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/list-block-style-variations',
+			'name' => 'blocks/list-block-style-variations',
 			'args' => array(
 				'label'               => __( 'List Block Style Variations', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Lists Block Style Variations across the database (wp_global_styles) and theme/plugin /styles directories. Each variation reports its theme, slug, customised sections, and whether it is the active variation.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -94,7 +94,7 @@ class List_Block_Style_Variations extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'blocks',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'block-style-variations',
 						'sub_group_label' => __( 'Block Style Variations', 'acrossai-abilities-manager' ),
 					),

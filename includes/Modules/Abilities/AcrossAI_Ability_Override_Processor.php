@@ -91,6 +91,30 @@ final class AcrossAI_Ability_Override_Processor {
 	}
 
 	/**
+	 * Capability required by an ability with no rule of its own.
+	 *
+	 * @since 0.0.34
+	 * @var   string
+	 */
+	public const DEFAULT_CAPABILITY = 'manage_options';
+
+	/**
+	 * Option that can move the default floor site-wide.
+	 *
+	 * @since 0.0.34
+	 * @var   string
+	 */
+	public const DEFAULT_CAPABILITY_OPTION = 'acrossai_default_ability_capability';
+
+	/**
+	 * Slug prefixes whose permission callback must never be replaced.
+	 *
+	 * @since 0.0.34
+	 * @var   string[]
+	 */
+	private const ROUTER_PREFIXES = array( 'toolset/', 'mcp-adapter/' );
+
+	/**
 	 * Private constructor — instantiation via instance() only.
 	 *
 	 * @since 0.1.0
@@ -340,43 +364,170 @@ final class AcrossAI_Ability_Override_Processor {
 			}
 		}
 
-		// permission_callback: inject runtime AC enforcement when a rule exists for this slug (FR-009).
-		$callback = self::build_permission_callback( $slug );
-		if ( null !== $callback ) {
-			$args['permission_callback'] = $callback;
+		/*
+		 * permission_callback: this plugin owns the lock on every ability, whoever registered it.
+		 *
+		 * Measured across the third-party abilities on one install: three registered with
+		 * `__return_true` and no check at all, two at `read`, and a content WRITER at `edit_posts`.
+		 * The author's callback is replaced rather than composed with, so the answer comes from one
+		 * place an operator can see and change.
+		 *
+		 * Routers are the exception, for the reason on ROUTER_PREFIXES.
+		 */
+		if ( ! self::is_router( $slug ) ) {
+			$args['permission_callback'] = self::build_permission_callback( $slug, $args['permission_callback'] ?? null );
 		}
 
 		return $args;
 	}
 
 	/**
-	 * Build a permission_callback closure for the given ability slug when an AC rule exists.
+	 * Build the permission_callback that replaces an ability's own.
 	 *
-	 * Returns null when no rule is configured — the ability keeps its registration-time callback.
-	 * Returns a typed bool closure when a rule is found.
+	 * WRAPS rather than discards. Our floor runs first and can only tighten; if it allows, the
+	 * ability's registration-time callback is then consulted and can still refuse. Both must agree,
+	 * so the floor stays absolute while the plugin's own rule survives.
 	 *
-	 * SECURITY: The closure is fail-open — returns true when the AC library is unavailable at
-	 * call time. This is intentional (FR-009): if the library is absent the site has no AC
-	 * configuration to enforce. Changing to fail-closed requires an explicit product decision.
+	 * Replacing outright raised every weak lock, which was the point of Feature 115 — but it also
+	 * threw away everything else a callback carried beyond a capability test. Measured across the
+	 * abilities on one site: 26 third-party callbacks were being discarded, 9 of them per-object
+	 * rules whose answer depends on the call's input. WPForms was the clearest case — its write
+	 * kill-switch lives in its permission callback and its execute callback does not re-check, so
+	 * the switch did nothing and its per-form capability checks collapsed into one site-wide
+	 * `manage_options` (issue #210).
+	 *
+	 * Their WP_Error is passed through rather than flattened to false: `check_permissions()` accepts
+	 * one and it carries a named reason, so a caller learns `wpforms_writes_disabled` instead of a
+	 * bare refusal.
+	 *
+	 * On WordPress 7.1+ core offers `wp_ability_permission_result` for exactly this layering. The
+	 * plugin supports 6.9, where that filter does not exist, so the wrapping is done here.
 	 *
 	 * @since  0.1.0
-	 * @param  string $slug Ability slug.
-	 * @return callable|null Closure returning bool, or null if no rule is configured.
+	 * @since  0.0.34 Wraps the original callback instead of discarding it.
+	 * @param  string $slug     Ability slug.
+	 * @param  mixed  $original The callback the ability registered with, if any.
+	 * @return callable Closure returning bool|WP_Error.
 	 */
-	private static function build_permission_callback( string $slug ): ?callable {
-		$manager = AcrossAI_Abilities_Access_Control::instance()->get_manager();
-		if ( null === $manager ) {
-			return null;
-		}
+	private static function build_permission_callback( string $slug, $original = null ): callable {
+		return static function ( $input = null ) use ( $slug, $original ) {
+			if ( ! AcrossAI_Ability_Override_Processor::user_has_ability_access( $slug, \get_current_user_id() ) ) {
+				return false;
+			}
 
-		$rule = $manager->get_query()->get_rule( 'acrossai-abilities', $slug );
-		if ( '' === $rule['key'] ) {
-			return null; // No rule configured — no callback needed.
-		}
-
-		return static function () use ( $slug ): bool {
-			return AcrossAI_Ability_Override_Processor::user_has_ability_access( $slug, \get_current_user_id() );
+			return AcrossAI_Ability_Override_Processor::defer_to_original( $slug, $original, $input );
 		};
+	}
+
+	/**
+	 * Consult the ability's own permission callback, after our floor has already allowed.
+	 *
+	 * Fails CLOSED when the callback throws. Before Feature 115 a throw here was the registering
+	 * plugin's own problem on its own callback; now we are the caller, and "we could not work out
+	 * the answer" has to mean denied — the same reasoning that made the branches above fail closed.
+	 * Catching also stops one third-party bug from fataling every ability call on the site
+	 * (Constitution §V Integration Resilience, SEC-001).
+	 *
+	 * @internal public by necessity — called from the closure above.
+	 *
+	 * @since  0.0.34
+	 * @param  string $slug     Ability slug.
+	 * @param  mixed  $original The callback the ability registered with, if any.
+	 * @param  mixed  $input    Input passed to the permission check.
+	 * @return bool|\WP_Error
+	 */
+	public static function defer_to_original( string $slug, $original, $input = null ) {
+		if ( ! is_callable( $original ) ) {
+			return true;
+		}
+
+		try {
+			$theirs = $original( $input );
+		} catch ( \Throwable $e ) {
+			if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				error_log(
+					sprintf(
+						'AcrossAI: permission callback for [%s] threw, refusing: %s',
+						$slug,
+						$e->getMessage()
+					)
+				);
+			}
+
+			return false;
+		}
+
+		if ( \is_wp_error( $theirs ) ) {
+			return $theirs;
+		}
+
+		return (bool) $theirs;
+	}
+
+	/**
+	 * Whether the current user clears the default floor.
+	 *
+	 * Its own method so the decision is testable without the access-control manager. The manager
+	 * sits on BerlinDB and therefore on a database, which the unit harness does not have — so a test
+	 * calling through `user_has_ability_access()` cannot reach either fallback branch without a full
+	 * WordPress. The wiring is asserted at source level instead, and the whole path is exercised
+	 * live.
+	 *
+	 * @since  0.0.34
+	 * @return bool
+	 */
+	public static function floor_allows(): bool {
+		return \current_user_can( self::default_capability() );
+	}
+
+	/**
+	 * The capability an ability requires when no rule names something else.
+	 *
+	 * `manage_options`, matching every first-party suite. Filterable and option-backed so a site that
+	 * genuinely needs a lower floor can move it once rather than writing a rule per ability.
+	 *
+	 * @since  0.0.34
+	 * @return string
+	 */
+	public static function default_capability(): string {
+		$stored = (string) get_option( self::DEFAULT_CAPABILITY_OPTION, '' );
+		$floor  = '' !== $stored ? $stored : self::DEFAULT_CAPABILITY;
+
+		/**
+		 * Filters the capability required by an ability with no access rule of its own.
+		 *
+		 * @since 0.0.34
+		 * @param string $floor Default capability.
+		 */
+		$filtered = (string) apply_filters( 'acrossai_default_ability_capability', $floor );
+
+		return '' !== $filtered ? $filtered : self::DEFAULT_CAPABILITY;
+	}
+
+	/**
+	 * Whether this slug is a router rather than a door.
+	 *
+	 * Routers do structural work in their permission callback — the
+	 * `acrossai_toolset_ability_not_exposed` 403 for an ability hidden from this server, and a
+	 * pre-check of the target — none of which a capability test can express. Replacing it would make
+	 * hidden abilities reachable again, collapsing the per-server EXPOSURE layer into the permission
+	 * layer. They answer two different questions and must stay two.
+	 *
+	 * Nothing is lost by exempting them: every ability they route to is gated here.
+	 *
+	 * @since  0.0.34
+	 * @param  string $slug Ability slug.
+	 * @return bool
+	 */
+	private static function is_router( string $slug ): bool {
+		foreach ( self::ROUTER_PREFIXES as $prefix ) {
+			if ( 0 === strpos( $slug, $prefix ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -402,8 +553,10 @@ final class AcrossAI_Ability_Override_Processor {
 	/**
 	 * Check whether the given user has access to an ability per AC rules.
 	 *
-	 * Fail-open: returns true when the AC library is absent or no rule is configured —
-	 * mirrors build_permission_callback() semantics (FR-009, FR-011).
+	 * Fail-CLOSED: when the AC library is absent or no rule is configured the answer falls back to
+	 * the default capability floor, not to true. The summary here said "fail-open" until Feature 115,
+	 * describing the behaviour Feature 115 replaced — directly above a body comment saying the
+	 * opposite.
 	 *
 	 * Any caller relying on this helper alone must pair it with WP_Ability::check_permissions()
 	 * as the authoritative gate — AC rules are fail-open in absence
@@ -414,15 +567,61 @@ final class AcrossAI_Ability_Override_Processor {
 	 * @param  int    $user_id WordPress user ID.
 	 * @return bool True when access is granted or no rule applies.
 	 */
-	private static function user_has_ability_access( string $slug, int $user_id ): bool {
+	public static function user_has_ability_access( string $slug, int $user_id ): bool {
+		if ( ! self::resolve_access( $slug, $user_id ) ) {
+			return false;
+		}
+
+		/**
+		 * Filters whether an otherwise-permitted ability is refused by an integration.
+		 *
+		 * DENY-ONLY, and deliberately so: it runs only after access has already been granted, and a
+		 * callback can turn an allow into a deny but never a deny into an allow. Same direction as
+		 * PATTERN-FILTERABLE-CAPABILITY-RAISE-ONLY, and for the same reason — a filter that could
+		 * widen access would hand any plugin on the site the power to unlock every ability.
+		 *
+		 * It exists because this method is now the ONLY gate. Replacing each ability's own
+		 * permission callback (Feature 115) also discarded the conditions those callbacks carried
+		 * beyond a capability test — a plugin's kill-switch, a per-object check, a beta guard. An
+		 * integration that knows about such a condition has nowhere else to enforce it, so its
+		 * switch would appear to work while doing nothing. See issue #210 for the general question
+		 * of wrapping rather than replacing.
+		 *
+		 * @since 0.0.34
+		 * @param bool   $refused Whether to refuse. Always false at this point.
+		 * @param string $slug    Ability slug.
+		 * @param int    $user_id WordPress user ID.
+		 */
+		return ! (bool) apply_filters( 'acrossai_ability_access_refused', false, $slug, $user_id );
+	}
+
+	/**
+	 * The access decision itself, before any integration refusal.
+	 *
+	 * @since  0.0.34
+	 * @param  string $slug    Ability slug.
+	 * @param  int    $user_id WordPress user ID.
+	 * @return bool
+	 */
+	private static function resolve_access( string $slug, int $user_id ): bool {
 		$manager = AcrossAI_Abilities_Access_Control::instance()->get_manager();
+
+		/*
+		 * Fail CLOSED, in both branches. This returned true in each case, which was defensible while
+		 * the ability's own callback was still the real gate — it no longer is. Once this is the only
+		 * lock on the door, "we could not work out the answer" has to mean denied, or an absent
+		 * library silently opens every ability on the site.
+		 */
 		if ( null === $manager ) {
-			return true; // Fail-open: no AC library.
+			return self::floor_allows();
 		}
+
 		$rule = $manager->get_query()->get_rule( 'acrossai-abilities', $slug );
+
 		if ( '' === $rule['key'] ) {
-			return true; // No rule configured — allow.
+			return self::floor_allows();
 		}
+
 		return $manager->user_has_access( $user_id, 'acrossai-abilities', $slug );
 	}
 

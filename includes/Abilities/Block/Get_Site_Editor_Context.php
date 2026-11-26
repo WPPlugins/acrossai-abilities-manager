@@ -27,11 +27,11 @@ class Get_Site_Editor_Context extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-site-editor-context',
+			'name' => 'blocks/get-site-editor-context',
 			'args' => array(
 				'label'               => __( 'Get Site Editor Context', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Return the active theme\'s Site Editor context: whether the theme is a block theme, the active style variation, counts of registered templates and template parts, and the Site Editor URL.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -50,6 +50,8 @@ class Get_Site_Editor_Context extends Ability_Definition {
 						'active_style_variation' => array( 'type' => 'string' ),
 						'template_count'         => array( 'type' => 'integer' ),
 						'template_part_count'    => array( 'type' => 'integer' ),
+						'navigation_count'       => array( 'type' => 'integer' ),
+						'style_variation_count'  => array( 'type' => 'integer' ),
 						'site_editor_url'        => array( 'type' => 'string' ),
 						'message'                => array( 'type' => 'string' ),
 					),
@@ -58,7 +60,7 @@ class Get_Site_Editor_Context extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'blocks',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'site-editor',
 						'sub_group_label' => __( 'Site Editor', 'acrossai-abilities-manager' ),
 					),
@@ -101,6 +103,20 @@ class Get_Site_Editor_Context extends Ability_Definition {
 		$templates      = get_block_templates( array(), 'wp_template' );
 		$template_parts = get_block_templates( array(), 'wp_template_part' );
 
+		$navigation_ids = get_posts(
+			array(
+				'post_type'      => 'wp_navigation',
+				'post_status'    => array( 'publish', 'draft' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+
+		$style_variation_count = 0;
+		if ( class_exists( '\WP_Theme_JSON_Resolver' ) && method_exists( '\WP_Theme_JSON_Resolver', 'get_style_variations' ) ) {
+			$style_variation_count = count( (array) \WP_Theme_JSON_Resolver::get_style_variations() );
+		}
+
 		return array(
 			'success'                => true,
 			'is_block_theme'         => (bool) $is_block_theme,
@@ -108,6 +124,8 @@ class Get_Site_Editor_Context extends Ability_Definition {
 			'active_style_variation' => sanitize_text_field( $style_variation ),
 			'template_count'         => is_array( $templates ) ? count( $templates ) : 0,
 			'template_part_count'    => is_array( $template_parts ) ? count( $template_parts ) : 0,
+			'navigation_count'       => is_array( $navigation_ids ) ? count( $navigation_ids ) : 0,
+			'style_variation_count'  => $style_variation_count,
 			'site_editor_url'        => esc_url_raw( (string) admin_url( 'site-editor.php' ) ),
 			'message'                => $is_block_theme
 				? __( 'Block theme active; Site Editor available.', 'acrossai-abilities-manager' )

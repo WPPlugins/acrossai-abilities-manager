@@ -26,11 +26,11 @@ class Update_Theme_Builder_Conditions extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/elementor-update-theme-builder-conditions',
+			'name' => 'elementor/update-theme-builder-conditions',
 			'args' => array(
 				'label'               => __( 'Update Theme Builder Conditions', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Replace the display conditions attached to an Elementor template. Pass an empty array to clear all conditions.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-elementor',
+				'category'            => 'acrossai-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' );
@@ -69,9 +69,9 @@ class Update_Theme_Builder_Conditions extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
-						'sub_group'       => 'elementor',
-						'sub_group_label' => __( 'Elementor', 'acrossai-abilities-manager' ),
+						'tab_group'       => 'elementor',
+						'sub_group'       => 'elementor-templates',
+						'sub_group_label' => __( 'Templates & Theme Builder', 'acrossai-abilities-manager' ),
 					),
 					'show_in_rest' => true,
 					'mcp'          => array( 'public' => false, 'type' => 'tool' ),

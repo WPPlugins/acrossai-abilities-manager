@@ -26,11 +26,11 @@ class List_Db_Tables extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/list-db-tables',
+			'name' => 'database/list-db-tables',
 			'args' => array(
 				'label'               => __( 'List Database Tables', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Lists all tables in the database with engine, approximate row count, and storage size.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-database',
+				'category'            => 'acrossai-database',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );

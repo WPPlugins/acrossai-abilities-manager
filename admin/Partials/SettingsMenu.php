@@ -68,6 +68,22 @@ class SettingsMenu {
 	public const TAB_SLUG = 'abilities';
 
 	/**
+	 * Largest page size the abilities list can actually serve.
+	 *
+	 * Must match `per_page`'s `maximum` in `AcrossAI_Abilities_Read_Controller` — the REST argument
+	 * is the real bound, and anything above it is clamped there with no error. This field used to
+	 * offer 200 while REST capped at 100, so an operator setting 150 or 200 kept seeing 100 rows
+	 * per page with nothing indicating the setting had been ignored (issue #185).
+	 *
+	 * The cap exists to bound response size: each row carries its full input and output JSON
+	 * Schema, measured at roughly 1.4 KB, so 100 rows is already ~140 KB.
+	 *
+	 * @since 0.0.34
+	 * @var   int
+	 */
+	public const MAX_PER_PAGE = 100;
+
+	/**
 	 * Registers the "Abilities" tab on the shared AcrossAI Settings page.
 	 *
 	 * Hooked to the `acrossai_settings_tabs` filter provided by
@@ -140,6 +156,27 @@ class SettingsMenu {
 				'default'           => 0,
 			)
 		);
+		// Feature 088 — Ability-level suggested-plugins kill-switch.
+		register_setting(
+			$page_slug,
+			'acrossai_disable_plugin_suggestions',
+			array(
+				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_disable_plugin_suggestions' ),
+				'default'           => 0,
+			)
+		);
+
+		// Feature 095 — Ability-level suggested-abilities kill-switch.
+		register_setting(
+			$page_slug,
+			'acrossai_disable_ability_suggestions',
+			array(
+				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_disable_ability_suggestions' ),
+				'default'           => 0,
+			)
+		);
 
 		// Section 1 of 3 (rendered first): Display settings.
 		//
@@ -160,6 +197,41 @@ class SettingsMenu {
 			array( $this, 'render_per_page_field' ),
 			$page_slug,
 			'acrossai_display_settings_section'
+		);
+
+		// Feature 088 — Plugin Suggestions section (adjacent to Display Settings).
+		add_settings_section(
+			'acrossai_plugin_suggestions_section',
+			__( 'Plugin Suggestions', 'acrossai-abilities-manager' ),
+			'__return_false',
+			$page_slug
+		);
+
+		add_settings_field(
+			'acrossai_disable_plugin_suggestions',
+			__( 'Disable the Plugin suggestion', 'acrossai-abilities-manager' ),
+			array( $this, 'render_disable_plugin_suggestions_field' ),
+			$page_slug,
+			'acrossai_plugin_suggestions_section'
+		);
+
+		// Feature 095 — Ability Suggestions section (rendered between
+		// "Plugin Suggestions" and "Uninstall Settings"; declaration order
+		// controls display order because the Uninstall section is registered
+		// separately at admin_init priority 20).
+		add_settings_section(
+			'acrossai_ability_suggestions_settings_section',
+			__( 'Ability Suggestions', 'acrossai-abilities-manager' ),
+			'__return_false',
+			$page_slug
+		);
+
+		add_settings_field(
+			'acrossai_disable_ability_suggestions',
+			__( 'Disable ability suggestions', 'acrossai-abilities-manager' ),
+			array( $this, 'render_disable_ability_suggestions_field' ),
+			$page_slug,
+			'acrossai_ability_suggestions_settings_section'
 		);
 	}
 
@@ -209,7 +281,10 @@ class SettingsMenu {
 	 */
 	public function sanitize_per_page( $value ): int {
 		$int = absint( $value );
-		return ( $int < 1 || $int > 200 ) ? 20 : $int;
+
+		// Out-of-range resets to the default — unchanged behaviour. Only the upper bound moved,
+		// from 200 to the value REST actually honours (issue #185).
+		return ( $int < 1 || $int > self::MAX_PER_PAGE ) ? 20 : $int;
 	}
 
 	/**
@@ -221,9 +296,16 @@ class SettingsMenu {
 	public function render_per_page_field(): void {
 		$value = (int) get_option( 'acrossai_abilities_per_page', 20 );
 		printf(
-			'<input type="number" id="acrossai_abilities_per_page" name="acrossai_abilities_per_page" value="%s" min="1" max="200" step="1" /><p class="description">%s</p>',
+			'<input type="number" id="acrossai_abilities_per_page" name="acrossai_abilities_per_page" value="%s" min="1" max="%s" step="1" /><p class="description">%s</p>',
 			esc_attr( (string) $value ),
-			esc_html__( 'Number of abilities shown per page. Default: 20. Min: 1. Max: 200.', 'acrossai-abilities-manager' )
+			esc_attr( (string) self::MAX_PER_PAGE ),
+			esc_html(
+				sprintf(
+					/* translators: %d is the maximum abilities per page. */
+					__( 'Number of abilities shown per page. Default: 20. Min: 1. Max: %d.', 'acrossai-abilities-manager' ),
+					self::MAX_PER_PAGE
+				)
+			)
 		);
 	}
 
@@ -254,6 +336,78 @@ class SettingsMenu {
 			checked( $checked, true, false ),
 			esc_html__( 'Delete all data on uninstall', 'acrossai-abilities-manager' ),
 			esc_html__( '⚠ Warning: When checked, uninstalling this plugin will permanently delete all custom database tables and plugin options. This cannot be undone.', 'acrossai-abilities-manager' )
+		);
+	}
+
+	/**
+	 * Sanitizes the disable-plugin-suggestions checkbox value.
+	 *
+	 * Returns 1 when the checkbox is checked, 0 when unchecked or absent.
+	 * Per PATTERN-CHECKBOX-SANITIZE — named public method, not closure.
+	 *
+	 * Feature 088.
+	 *
+	 * @since 0.0.33
+	 * @param mixed $value Raw submitted value.
+	 * @return int
+	 */
+	public function sanitize_disable_plugin_suggestions( $value ): int {
+		return empty( $value ) ? 0 : 1;
+	}
+
+	/**
+	 * Renders the disable-plugin-suggestions checkbox field.
+	 *
+	 * When checked, no ability card shows a "Consider also" section and no
+	 * `suggested_plugins` field is emitted in ability payloads (REST + MCP).
+	 * Default: unchecked (suggestions shown). Feature 088.
+	 *
+	 * @since 0.0.33
+	 * @return void
+	 */
+	public function render_disable_plugin_suggestions_field(): void {
+		$checked = (bool) get_option( 'acrossai_disable_plugin_suggestions', 0 );
+		printf(
+			'<label><input type="checkbox" id="acrossai_disable_plugin_suggestions" name="acrossai_disable_plugin_suggestions" value="1" %1$s /> %2$s</label><p class="description">%3$s</p>',
+			checked( $checked, true, false ),
+			esc_html__( 'Disable the Plugin suggestion', 'acrossai-abilities-manager' ),
+			esc_html__( 'When enabled, no suggested-plugin cards appear on the Library page and no suggested_plugins field is emitted in ability payloads (REST + MCP). Ability behaviour is unaffected.', 'acrossai-abilities-manager' )
+		);
+	}
+
+	/**
+	 * Sanitizes the disable-ability-suggestions checkbox value.
+	 *
+	 * Returns 1 when the checkbox is checked, 0 when unchecked or absent.
+	 * Per PATTERN-CHECKBOX-SANITIZE — named public method, not closure.
+	 *
+	 * Feature 095.
+	 *
+	 * @since 0.0.34
+	 * @param mixed $value Raw submitted value.
+	 * @return int
+	 */
+	public function sanitize_disable_ability_suggestions( $value ): int {
+		return empty( $value ) ? 0 : 1;
+	}
+
+	/**
+	 * Renders the disable-ability-suggestions checkbox field.
+	 *
+	 * When checked, no ability's payload includes `meta.acrossai.suggested_abilities`
+	 * (REST + MCP). Advisory hints stop reaching AI callers immediately on
+	 * the next request. Default: unchecked (suggestions surfaced). Feature 095.
+	 *
+	 * @since 0.0.34
+	 * @return void
+	 */
+	public function render_disable_ability_suggestions_field(): void {
+		$checked = (bool) get_option( 'acrossai_disable_ability_suggestions', 0 );
+		printf(
+			'<label><input type="checkbox" id="acrossai_disable_ability_suggestions" name="acrossai_disable_ability_suggestions" value="1" %1$s /> %2$s</label><p class="description"><span style="color: #d63638;">%3$s</span></p>',
+			checked( $checked, true, false ),
+			esc_html__( 'Disable ability suggestions', 'acrossai-abilities-manager' ),
+			esc_html__( '⚠ When checked, no ability payload includes suggested-alternative-ability entries (REST + MCP). AI callers will not see hints like "consider blocks/outline-post-blocks + blocks/update-post-block instead of content/update-page for small edits". Ability behaviour is unaffected.', 'acrossai-abilities-manager' )
 		);
 	}
 }

@@ -2,6 +2,11 @@
 /**
  * Upload_Zip_Backup ability (Feature 041).
  *
+ * TODO(feature-092): migrate to WP_Filesystem. Deferred from Feature 091
+ * because chunked upload uses fopen/fwrite/fclose file-handle APIs that
+ * WP_Filesystem does not expose. Currently native PHP; works reliably
+ * only on FS_METHOD='direct' transports.
+ *
  * @license    GPL-2.0-or-later
  * @package    AcrossAI_Abilities_Manager
  * @subpackage Includes\Abilities\FileManager
@@ -40,11 +45,11 @@ class Upload_Zip_Backup extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/upload-zip-backup',
+			'name' => 'file-manager/upload-zip-backup',
 			'args' => array(
 				'label'               => __( 'Upload Zip Backup', 'acrossai-abilities-manager' ),
 				'description'         => __( "Upload a zip archive to wp-content/uploads/acrossai-backups/ for later extraction via zip-extract. Three input modes:\n\n  1) \"data\" (base64) — single-shot, best for small zips.\n  2) \"url\" — server-side fetch via download_url().\n  3) \"data\" + \"chunk\" — session/index/is_final protocol; ≤ 8 MB base64 per chunk, ≤ 64 MB base64 per session, staged under acrossai-staging/.\n\nOn success the response carries file_path (ABSPATH-relative), file_url, size, and sha256; hand file_path to zip-extract on the destination site.", 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -114,7 +119,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'backups',
 						'sub_group_label' => __( 'Backups', 'acrossai-abilities-manager' ),
 					),

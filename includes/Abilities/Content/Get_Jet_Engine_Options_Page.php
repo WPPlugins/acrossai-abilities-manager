@@ -27,11 +27,11 @@ class Get_Jet_Engine_Options_Page extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-jet-engine-options-page',
+			'name' => 'content/get-jet-engine-options-page',
 			'args' => array(
 				'label'               => __( 'Get Options Page', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Return a Jet Engine options page by slug, including the stored field values from wp_options.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-content',
+				'category'            => 'acrossai-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -56,7 +56,7 @@ class Get_Jet_Engine_Options_Page extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'content',
 						'sub_group'       => 'options-pages',
 						'sub_group_label' => __( 'Options Pages', 'acrossai-abilities-manager' ),
 					),

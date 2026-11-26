@@ -7,10 +7,12 @@
  * but only registers them when the filter `acf/settings/enable_acf_ai`
  * returns true (see advanced-custom-fields/acf.php:184 and
  * advanced-custom-fields/src/AI/AI.php:58 as of ACF 6.x). This subclass
- * exposes that master switch as a toggle on the AcrossAI Ability Library page.
+ * exposes that master switch as a checkbox in AcrossAI Settings → Abilities.
  *
- * Toggle state persists in the shared `acrossai_library_config` option via the
- * base class + the existing REST controller — no ACF-specific storage.
+ * Toggle state persists in the `acrossai_integrations` option via the base class and the Settings
+ * API — no ACF-specific storage. Feature 102 moved it there from the shared
+ * `acrossai_library_config` option when the Ability Integrations page was retired; the switch
+ * itself is unchanged, and absent still means off.
  *
  * @license    GPL-2.0-or-later
  * @package    AcrossAI_Abilities_Manager
@@ -94,7 +96,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 0.1.0
  */
-class ACF extends AcrossAI_Integration_Ability_Base {
+class ACF extends AcrossAI_Integration_Ability_Base implements AcrossAI_Toolset_Integration {
 
 	/**
 	 * The tab_group identifier for the "Acf" tab on the Ability Library page.
@@ -116,6 +118,101 @@ class ACF extends AcrossAI_Integration_Ability_Base {
 	 */
 	protected function slug(): string {
 		return self::TAB_GROUP;
+	}
+
+	/**
+	 * Register the opt-in hooks, then declare this integration's toolset.
+	 *
+	 * Self-registration rather than a `new ACF()` inside the registry: the base constructor hooks
+	 * `plugins_loaded` and `acrossai_abilities_api_init`, so a second instance would push the
+	 * display-only Library rows twice. One instance is created in `Main::define_public_hooks()`, and
+	 * this is the route a third-party integration would use too.
+	 *
+	 * @since 0.0.34
+	 */
+	public function __construct() {
+		parent::__construct();
+
+		add_filter(
+			'acrossai_toolset_integrations',
+			function ( $integrations ) {
+				$integrations   = is_array( $integrations ) ? $integrations : array();
+				$integrations[] = $this;
+
+				return $integrations;
+			}
+		);
+	}
+
+	/**
+	 * Toolset key.
+	 *
+	 * Same value as {@see self::slug()}, reached through the toolset contract rather than the opt-in
+	 * one. The two happen to coincide for ACF and need not for every integration: an integration with
+	 * no opt-in has no slug at all.
+	 *
+	 * @since  0.0.34
+	 * @return string
+	 */
+	public function group(): string {
+		return self::TAB_GROUP;
+	}
+
+	/**
+	 * Display name for the toolset.
+	 *
+	 * Drops the "(AI)" the opt-in label carries. That suffix distinguishes ACF's AI feature from ACF
+	 * itself, which matters next to a switch that turns that feature on; in a list of toolsets it
+	 * reads as a different product.
+	 *
+	 * @since  0.0.34
+	 * @return string
+	 */
+	public function toolset_label(): string {
+		return __( 'Advanced Custom Fields', 'acrossai-abilities-manager' );
+	}
+
+	/**
+	 * What this toolset covers, for an MCP client.
+	 *
+	 * @since  0.0.34
+	 * @return string
+	 */
+	public function toolset_description(): string {
+		return __(
+			'Advanced Custom Fields: inspect and create field groups, and register custom post types and taxonomies through ACF. Use this for anything about ACF field structure — the shape of the fields themselves, not the values stored against a post. Registering post types or taxonomies changes site structure and requires administrator rights. These abilities come from ACF and appear only when its AI feature is enabled. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
+			'acrossai-abilities-manager'
+		);
+	}
+
+	/**
+	 * Ability names ACF registers.
+	 *
+	 * ACF namespaces its own abilities `acf/*`. This plugin registers none of them — the rows in
+	 * {@see self::abilities()} are display-only and never reach `wp_get_abilities()` — so every
+	 * ability in this group arrives through the tagger.
+	 *
+	 * Because they are display-only, nothing at runtime forces them to match what ACF registers, and
+	 * they drifted: two named abilities that do not exist (`acf/post-types`, `acf/taxonomies` rather
+	 * than `acf/custom-post-types` and `acf/custom-taxonomies`) while the three `register-*` writers
+	 * were missing entirely. Test_Integration_Row_Accuracy now asserts every declared slug resolves
+	 * whenever the host plugin is active.
+	 *
+	 * @since  0.0.34
+	 * @return string[]
+	 */
+	public function ability_prefixes(): array {
+		return array( 'acf' );
+	}
+
+	/**
+	 * Whether ACF is present.
+	 *
+	 * @since  0.0.34
+	 * @return bool
+	 */
+	public function is_active(): bool {
+		return $this->is_plugin_active();
 	}
 
 	/**
@@ -180,25 +277,49 @@ class ACF extends AcrossAI_Integration_Ability_Base {
 		return array(
 			array(
 				'slug'        => 'acf/field-groups',
-				'label'       => __( 'Field Groups', 'acrossai-abilities-manager' ),
+				'label'       => __( 'List Field Groups', 'acrossai-abilities-manager' ),
 				'description' => __(
-					'Create and manage ACF field groups (list, get, create, update, delete) so AI clients can extend post/user/taxonomy edit screens.',
+					'List the ACF field groups that allow AI access. A field group only appears once its post type or taxonomy has "Allow AI access" enabled in ACF.',
 					'acrossai-abilities-manager'
 				),
 			),
 			array(
-				'slug'        => 'acf/post-types',
-				'label'       => __( 'Post Types', 'acrossai-abilities-manager' ),
+				'slug'        => 'acf/register-field-group',
+				'label'       => __( 'Register Field Group', 'acrossai-abilities-manager' ),
 				'description' => __(
-					'Create and manage custom post types via ACF (list, get, create, update, delete).',
+					'Create a new ACF field group with its field definitions. This builds the field structure that appears on an edit screen, not the values; use the ACF value abilities for those.',
 					'acrossai-abilities-manager'
 				),
 			),
 			array(
-				'slug'        => 'acf/taxonomies',
-				'label'       => __( 'Taxonomies', 'acrossai-abilities-manager' ),
+				'slug'        => 'acf/custom-post-types',
+				'label'       => __( 'List Custom Post Types', 'acrossai-abilities-manager' ),
 				'description' => __(
-					'Create and manage custom taxonomies via ACF (list, get, create, update, delete).',
+					'List the custom post types registered through ACF.',
+					'acrossai-abilities-manager'
+				),
+			),
+			array(
+				'slug'        => 'acf/register-custom-post-type',
+				'label'       => __( 'Register Custom Post Type', 'acrossai-abilities-manager' ),
+				'description' => __(
+					'Register a new post type definition through ACF. This creates the post type itself, not posts within it.',
+					'acrossai-abilities-manager'
+				),
+			),
+			array(
+				'slug'        => 'acf/custom-taxonomies',
+				'label'       => __( 'List Custom Taxonomies', 'acrossai-abilities-manager' ),
+				'description' => __(
+					'List the taxonomies registered through ACF.',
+					'acrossai-abilities-manager'
+				),
+			),
+			array(
+				'slug'        => 'acf/register-custom-taxonomy',
+				'label'       => __( 'Register Custom Taxonomy', 'acrossai-abilities-manager' ),
+				'description' => __(
+					'Register a new taxonomy definition through ACF. This creates the taxonomy itself, not terms within it.',
 					'acrossai-abilities-manager'
 				),
 			),

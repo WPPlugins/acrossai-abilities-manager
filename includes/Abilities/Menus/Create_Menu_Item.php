@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Menus;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Create_Menu_Item extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/create-menu-item',
+			'name' => 'menus/create-menu-item',
 			'args' => array(
 				'label'               => __( 'Create Menu Item', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Create a menu item via POST /wp/v2/menu-items. title and (object/object_id or url) are required.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-menus',
+				'category'            => 'acrossai-menus',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -69,6 +70,7 @@ class Create_Menu_Item extends Ability_Definition {
 							'type'  => 'array',
 							'items' => array( 'type' => 'string' ),
 						),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'title' ),
 					'additionalProperties' => false,
@@ -85,7 +87,7 @@ class Create_Menu_Item extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'menu-items',
 						'sub_group_label' => __( 'Menu Items', 'acrossai-abilities-manager' ),
 					),
@@ -99,6 +101,7 @@ class Create_Menu_Item extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => false,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -134,7 +137,7 @@ class Create_Menu_Item extends Ability_Definition {
 
 		$args = self::build_item_args( $title, $input );
 
-		$new_id = wp_update_nav_menu_item( $menu_id, 0, wp_slash( $args ) );
+		$new_id = wp_update_nav_menu_item( $menu_id, 0, Slash_Input::slash( $args, $input ) );
 		if ( is_wp_error( $new_id ) || 0 === $new_id ) {
 			return Menu_Formatter::error_from( $new_id, __( 'Could not create menu item.', 'acrossai-abilities-manager' ) );
 		}

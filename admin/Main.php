@@ -9,10 +9,6 @@
 
 namespace AcrossAI_Abilities_Manager\Admin;
 
-use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
-use AcrossAI_Abilities_Manager\Includes\Modules\Library\AcrossAI_Ability_Library_Registry;
-use AcrossAI_Abilities_Manager\Includes\Modules\Library\Rest\AcrossAI_Ability_Library_Rest_Controller;
-
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
@@ -86,15 +82,6 @@ class Main {
 	private $abilities_asset_file;
 
 	/**
-	 * Asset manifest for the Ability Library JS/CSS bundle.
-	 *
-	 * @since    0.1.0
-	 * @access   private
-	 * @var      array|null
-	 */
-	private $library_asset_file;
-
-	/**
 	 * Asset manifest for the MCP Manager Abilities-tab extension JS bundle.
 	 *
 	 * Feature 044: enqueued only on the sibling `acrossai-mcp-manager` plugin's
@@ -132,12 +119,6 @@ class Main {
 			error_log( 'acrossai-abilities-manager: build/js/abilities.asset.php not found — run npm run build.' );
 		}
 
-		// Load Ability Library asset file if it exists (built by @wordpress/scripts build).
-		$library_asset_path = \ACROSSAI_ABILITIES_MANAGER_PLUGIN_PATH . 'build/js/ability-library.asset.php';
-		if ( file_exists( $library_asset_path ) ) {
-			$this->library_asset_file = include $library_asset_path;
-		}
-
 		// Feature 044: MCP Manager Abilities-tab extension asset manifest.
 		$mcp_extension_asset_path = \ACROSSAI_ABILITIES_MANAGER_PLUGIN_PATH . 'build/js/mcp-abilities-extension.asset.php';
 		if ( file_exists( $mcp_extension_asset_path ) ) {
@@ -156,8 +137,7 @@ class Main {
 	 */
 	public function enqueue_styles( string $hook_suffix ) {
 		if ( ! $this->is_manager_page( $hook_suffix )
-			&& ! $this->is_settings_page( $hook_suffix )
-			&& ! $this->is_library_page( $hook_suffix ) ) {
+			&& ! $this->is_settings_page( $hook_suffix ) ) {
 			return;
 		}
 
@@ -185,17 +165,6 @@ class Main {
 			);
 			wp_enqueue_style( 'acrossai-abilities-manager-abilities' );
 		}
-
-		// Enqueue Ability Library styles only on Library submenu page (Feature 027).
-		if ( $this->library_asset_file && $this->is_library_page( $hook_suffix ) ) {
-			wp_register_style(
-				'acrossai-ability-library-css',
-				\ACROSSAI_ABILITIES_MANAGER_PLUGIN_URL . 'build/css/ability-library.css',
-				array(),
-				$this->library_asset_file['version']
-			);
-			wp_enqueue_style( 'acrossai-ability-library-css' );
-		}
 	}
 
 	/**
@@ -207,7 +176,6 @@ class Main {
 	public function enqueue_scripts( string $hook_suffix ) {
 		if ( ! $this->is_manager_page( $hook_suffix )
 			&& ! $this->is_settings_page( $hook_suffix )
-			&& ! $this->is_library_page( $hook_suffix )
 			&& ! $this->is_mcp_manager_abilities_tab() ) {
 			return;
 		}
@@ -228,21 +196,25 @@ class Main {
 			}
 
 			$data = array(
-				'nonce'                    => wp_create_nonce( 'wp_rest' ),
-				'rest_url'                 => untrailingslashit( rest_url() ),
-				'rest_namespace'           => 'acrossai/v1',
-				'current_user_id'          => get_current_user_id(),
-				'perPage'                  => (int) get_option( 'acrossai_abilities_per_page', 20 ),
+				'nonce'                      => wp_create_nonce( 'wp_rest' ),
+				'rest_url'                   => untrailingslashit( rest_url() ),
+				'rest_namespace'             => 'acrossai/v1',
+				'current_user_id'            => get_current_user_id(),
+				'perPage'                    => (int) get_option( 'acrossai_abilities_per_page', 20 ),
 				// Client rendering gate only — server authorization enforced by wpb-ac/v1 REST endpoints (SEC-018-02).
-				'access_control_available' => \AcrossAI_Abilities_Manager\Includes\Modules\Abilities\AcrossAI_Abilities_Access_Control::instance()->is_available(),
+				'access_control_available'   => \AcrossAI_Abilities_Manager\Includes\Modules\Abilities\AcrossAI_Abilities_Access_Control::instance()->is_available(),
+				// Issue #200: an ability with no rule is not unrestricted — it requires this capability.
+				// The picker's own empty state reads "No user access added by admin", which would now be
+				// actively misleading on its own, so the form states the floor above it.
+				'default_ability_capability' => \AcrossAI_Abilities_Manager\Includes\Modules\Abilities\AcrossAI_Ability_Override_Processor::default_capability(),
 				// Per-consumer AC slug (wpb-access-control v2+) — the React <AccessControl> component
 				// needs this to construct REST URLs like /wpb-ac/v1/{slug}/providers and /wpb-ac/v1/{slug}/rules/...
 				// Source of truth: AcrossAI_Abilities_Access_Control::TABLE_SLUG.
-				'access_control_slug'      => \AcrossAI_Abilities_Manager\Includes\Modules\Abilities\AcrossAI_Abilities_Access_Control::TABLE_SLUG,
-				'protected_slugs'          => \AcrossAI_Abilities_Manager\Includes\Utilities\AcrossAI_Protected_Abilities::get_protected_slugs(),
-				'mcp_manager_active'       => is_plugin_active( 'acrossai-mcp-manager/acrossai-mcp-manager.php' ),
-				'mcp_manager_addons_url'   => admin_url( 'admin.php?page=acrossai-addons' ),
-				'mcp_manager_info_url'     => 'https://acrossai.co/mcp-manager/',
+				'access_control_slug'        => \AcrossAI_Abilities_Manager\Includes\Modules\Abilities\AcrossAI_Abilities_Access_Control::TABLE_SLUG,
+				'protected_slugs'            => \AcrossAI_Abilities_Manager\Includes\Utilities\AcrossAI_Protected_Abilities::get_protected_slugs(),
+				'mcp_manager_active'         => is_plugin_active( 'acrossai-mcp-manager/acrossai-mcp-manager.php' ),
+				'mcp_manager_addons_url'     => admin_url( 'admin.php?page=acrossai-addons' ),
+				'mcp_manager_info_url'       => 'https://acrossai.co/mcp-manager/',
 			);
 
 			/**
@@ -272,34 +244,6 @@ class Main {
 			 * @since 0.0.1
 			 */
 			do_action( 'acrossai_abilities_form_settings_registered' );
-		}
-
-		// Enqueue Ability Library scripts only on Library submenu page (Feature 027).
-		// Data is injected here via wp_add_inline_script() — before position ensures
-		// window.acrossaiAbilityLibraryData exists when ability-library.js boots (AC-ENQUEUE-ADMIN).
-		if ( $this->library_asset_file && $this->is_library_page( $hook_suffix ) ) {
-			wp_register_script(
-				'acrossai-ability-library-js',
-				\ACROSSAI_ABILITIES_MANAGER_PLUGIN_URL . 'build/js/ability-library.js',
-				$this->library_asset_file['dependencies'],
-				$this->library_asset_file['version'],
-				true
-			);
-			wp_enqueue_script( 'acrossai-ability-library-js' );
-
-			wp_add_inline_script(
-				'acrossai-ability-library-js',
-				'window.acrossaiAbilityLibraryData = ' . wp_json_encode(
-					array(
-						'definitions'     => AcrossAI_Ability_Library_Registry::instance()->get_definitions(),
-						'restBase'        => rest_url( AcrossAI_Ability_Library_Rest_Controller::REST_NAMESPACE ),
-						'nonce'           => wp_create_nonce( 'wp_rest' ),
-						'addonsUrl'       => admin_url( 'admin.php?page=acrossai-addons' ),
-						'bulkToggleState' => Ability_Definition::bulk_toggle_state(),
-					)
-				) . ';',
-				'before'
-			);
 		}
 
 		// Feature 044: MCP Manager Abilities-tab extension. Appends the Action
@@ -369,22 +313,6 @@ class Main {
 	}
 
 	/**
-	 * Checks whether the current admin screen is the Ability Library page.
-	 *
-	 * Uses the hook suffix captured by LibraryMenu::register_submenu(). WordPress generates the submenu hook
-	 * suffix from sanitize_title($menu_title), not the $menu_slug, so a hardcoded
-	 * string based on the parent slug would be wrong (and was: BUG-LIBRARY-HOOK-SUFFIX).
-	 *
-	 * @since    0.1.0
-	 * @param string $hook_suffix The hook suffix for the current admin screen.
-	 * @return bool
-	 */
-	private function is_library_page( string $hook_suffix ): bool {
-		$library_suffix = \AcrossAI_Abilities_Manager\Admin\Partials\LibraryMenu::instance()->get_hook_suffix();
-		return '' !== $library_suffix && $library_suffix === $hook_suffix;
-	}
-
-	/**
 	 * Detect the acrossai-mcp-manager plugin's per-server Abilities tab.
 	 *
 	 * Feature 044: we cannot rely on a hook suffix because that page belongs
@@ -421,6 +349,22 @@ class Main {
 	public function plugin_action_links( $links, $file ) {
 		if ( 'acrossai-abilities-manager/acrossai-abilities-manager.php' === $file ) {
 			$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=acrossai-abilities-manager' ) ) . '">' . esc_html__( 'Settings', 'acrossai-abilities-manager' ) . '</a>';
+
+			// Feature 099: the Plugins screen is where someone lands right after
+			// activating, so it is the most likely place they go looking for
+			// setup. Unshifted after Settings so the row reads
+			// "Settings | Quick Connect via AcrossAI | Deactivate".
+			//
+			// Omitted on sites running AcrossAI MCP Manager, which offers its own
+			// Quick Connect from its own row two lines up.
+			if ( \AcrossAI_Abilities_Manager\Admin\Partials\QuickConnect\EntryPoints::is_available() ) {
+				$quick_connect_link = '<a href="' . esc_url(
+					\AcrossAI_Abilities_Manager\Admin\Partials\QuickConnect\EntryPoints::wizard_url()
+				) . '">' . esc_html__( 'Quick Connect via AcrossAI', 'acrossai-abilities-manager' ) . '</a>';
+
+				array_unshift( $links, $quick_connect_link );
+			}
+
 			array_unshift( $links, $settings_link );
 		}
 		return $links;

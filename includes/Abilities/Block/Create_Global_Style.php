@@ -36,17 +36,24 @@ defined( 'ABSPATH' ) || exit;
 class Create_Global_Style extends Ability_Definition {
 
 	/**
+	 * Dotted JSON paths the section filter discarded on this call.
+	 *
+	 * @var array<int, string>
+	 */
+	private array $ignored = array();
+
+	/**
 	 * Full ability spec for wp_register_ability().
 	 *
 	 * @return array
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/create-global-style',
+			'name' => 'blocks/create-global-style',
 			'args' => array(
 				'label'               => __( 'Create Global Style', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Creates Global Styles for a theme. Defaults to the database (wp_global_styles). Pass source=child_theme / theme / plugin to write theme.json. Provide either "content" (full theme.json JSON object or string) or "section" + "data" to seed a single section.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -80,11 +87,16 @@ class Create_Global_Style extends Ability_Definition {
 						),
 						'section'     => array(
 							'type' => 'string',
-							'enum' => array( '', 'colors', 'typography', 'spacing', 'layout', 'blockStyles', 'customCss' ),
+							'enum' => array( '', 'colors', 'typography', 'spacing', 'layout', 'blockStyles', 'elements', 'customCss' ),
 						),
 						'data'        => array(
 							'type'        => array( 'string', 'object' ),
 							'description' => __( 'Section data (string or object). Required when "section" is provided; ignored otherwise.', 'acrossai-abilities-manager' ),
+						),
+						'return_content' => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'When true, the response includes the saved theme.json JSON as record.data. Default false: the large JSON blob is stripped and content_bytes is returned instead, so a small edit does not echo the whole record back through the tunnel.', 'acrossai-abilities-manager' ),
 						),
 					),
 					'additionalProperties' => false,
@@ -92,18 +104,19 @@ class Create_Global_Style extends Ability_Definition {
 				'output_schema'       => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'success'   => array( 'type' => 'boolean' ),
-						'record'    => array( 'type' => 'object' ),
-						'warnings'  => array( 'type' => 'array' ),
-						'locations' => array( 'type' => 'array' ),
-						'message'   => array( 'type' => 'string' ),
+						'success'       => array( 'type' => 'boolean' ),
+						'record'        => array( 'type' => 'object' ),
+						'content_bytes' => array( 'type' => 'integer' ),
+						'warnings'      => array( 'type' => 'array' ),
+						'locations'     => array( 'type' => 'array' ),
+						'message'       => array( 'type' => 'string' ),
 					),
 					'required'             => array( 'success' ),
 					'additionalProperties' => false,
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'blocks',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'global-styles',
 						'sub_group_label' => __( 'Global Styles', 'acrossai-abilities-manager' ),
 					),
@@ -129,6 +142,8 @@ class Create_Global_Style extends Ability_Definition {
 	 * @return array
 	 */
 	public function execute( array $input = array() ): array {
+		$this->ignored = array();
+
 		$source      = sanitize_text_field( $input['source'] ?? 'db' );
 		$theme       = sanitize_key( $input['theme'] ?? '' );
 		$theme_slug  = sanitize_key( $input['theme_slug'] ?? '' );
@@ -159,9 +174,11 @@ class Create_Global_Style extends Ability_Definition {
 			);
 		}
 
+		$return_content = ! empty( $input['return_content'] );
+
 		switch ( $source ) {
 			case 'db':
-				return $this->create_db( $theme, $payload );
+				return $this->create_db( $theme, $payload, $return_content );
 
 			case 'child_theme':
 				return $this->create_theme_file( $payload, true, '' );
@@ -211,6 +228,26 @@ class Create_Global_Style extends Ability_Definition {
 					Global_Styles_Db::path_set( $payload, $path, $value );
 				}
 			}
+
+			// Same rule as update: data that falls outside the named section is not saved, so it is
+			// named back to the caller rather than dropped in silence.
+			$ignored = Update_Global_Style::dropped_paths( $data, $payload );
+			if ( ! empty( $ignored ) ) {
+				$this->ignored = $ignored;
+			}
+
+			if ( empty( $payload ) ) {
+				return new \WP_Error(
+					'section_data_outside_section',
+					sprintf(
+						/* translators: 1: section name, 2: comma-separated list of JSON paths. */
+						__( 'Nothing to create: none of the data you sent belongs to section "%1$s". Ignored: %2$s.', 'acrossai-abilities-manager' ),
+						$norm,
+						implode( ', ', $ignored )
+					)
+				);
+			}
+
 			return $payload;
 		}
 
@@ -240,9 +277,10 @@ class Create_Global_Style extends Ability_Definition {
 	 *
 	 * @param string $theme
 	 * @param array $payload
+	 * @param bool $return_content
 	 * @return array
 	 */
-	private function create_db( string $theme, array $payload ): array {
+	private function create_db( string $theme, array $payload, bool $return_content ): array {
 		$theme = '' !== $theme ? $theme : (string) get_stylesheet();
 
 		$id = Global_Styles_Db::create( $theme, $payload );
@@ -251,7 +289,7 @@ class Create_Global_Style extends Ability_Definition {
 		}
 
 		$post     = get_post( (int) $id );
-		$warnings = array();
+		$warnings = $this->ignored_warnings();
 		if ( is_multisite() ) {
 			$warnings[] = __( 'On multisite, this DB record is scoped to the current site only.', 'acrossai-abilities-manager' );
 		}
@@ -259,12 +297,15 @@ class Create_Global_Style extends Ability_Definition {
 			$warnings[] = __( 'You are creating styles for a non-active theme. Site visitors will only see them after that theme is activated.', 'acrossai-abilities-manager' );
 		}
 
+		$content_bytes = $post ? strlen( (string) $post->post_content ) : 0;
+
 		return array(
-			'success'  => true,
+			'success'       => true,
 			/* translators: %s: theme */
-			'message'  => sprintf( __( 'Created Global Styles record for theme "%s".', 'acrossai-abilities-manager' ), $theme ),
-			'record'   => $post ? Global_Styles_Db::to_row( $post, true ) : array(),
-			'warnings' => $warnings,
+			'message'       => sprintf( __( 'Created Global Styles record for theme "%s".', 'acrossai-abilities-manager' ), $theme ),
+			'record'        => $post ? Global_Styles_Db::to_row( $post, $return_content ) : array(),
+			'content_bytes' => $content_bytes,
+			'warnings'      => $warnings,
 		);
 	}
 
@@ -321,6 +362,7 @@ class Create_Global_Style extends Ability_Definition {
 			return $this->error_response( $bytes );
 		}
 
+		$warnings   = array_merge( $warnings, $this->ignored_warnings() );
 		$warnings[] = __( 'Site Editor saves will create a DB record that overrides this file copy on the next save.', 'acrossai-abilities-manager' );
 
 		return array(
@@ -381,7 +423,7 @@ class Create_Global_Style extends Ability_Definition {
 			return $this->error_response( $bytes );
 		}
 
-		$warnings = array();
+		$warnings = $this->ignored_warnings();
 		if ( ! $plugin['active'] ) {
 			/* translators: %s: plugin slug */
 			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — its theme.json will not register until the plugin is activated.', 'acrossai-abilities-manager' ), $plugin_slug );
@@ -400,6 +442,22 @@ class Create_Global_Style extends Ability_Definition {
 			),
 			'warnings' => $warnings,
 		);
+	}
+
+	/**
+	 * Warnings for the keys the section filter discarded.
+	 *
+	 * @since  0.0.41
+	 * @return array<int, string>
+	 */
+	private function ignored_warnings(): array {
+		$warnings = array();
+		foreach ( $this->ignored as $path ) {
+			/* translators: %s: JSON path that was not saved. */
+			$warnings[] = sprintf( __( 'ignored: %s — outside the section you named, so it was not saved.', 'acrossai-abilities-manager' ), $path );
+		}
+
+		return $warnings;
 	}
 
 	/**

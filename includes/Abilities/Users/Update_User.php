@@ -12,6 +12,7 @@ namespace AcrossAI_Abilities_Manager\Includes\Abilities\Users;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\User_Helpers;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,11 +29,11 @@ class Update_User extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-user',
+			'name' => 'users/update-user',
 			'args' => array(
 				'label'               => __( 'Update User', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Update an existing WordPress user. Only provided fields are changed. Pass "meta" to set user_meta values (JSON strings auto-decoded) and "delete_meta_keys" to remove keys. Pass "add_roles" / "remove_roles" to mutate role membership, or "set_roles" to replace all current roles with the given list — set_roles takes precedence over add/remove. Pass "force_logout: true" to destroy every active login session after the update (useful when changing password or revoking access).', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-users',
+				'category'            => 'acrossai-users',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -51,11 +52,6 @@ class Update_User extends Ability_Definition {
 						'url'              => array( 'type' => 'string' ),
 						'password'         => array( 'type' => 'string' ),
 						'meta'             => array(
-							'acrossai'    => array(
-								'tab_group'       => 'users',
-								'sub_group'       => 'users',
-								'sub_group_label' => __( 'Users', 'acrossai-abilities-manager' ),
-							),
 							'type'        => 'object',
 							'description' => __( 'Map of user_meta key => value to set. String values that look like JSON are auto-decoded into arrays/objects.', 'acrossai-abilities-manager' ),
 						),
@@ -84,6 +80,7 @@ class Update_User extends Ability_Definition {
 							'default'     => false,
 							'description' => __( 'Destroy every active login session for this user after the update completes.', 'acrossai-abilities-manager' ),
 						),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'user' ),
 					'additionalProperties' => false,
@@ -105,6 +102,11 @@ class Update_User extends Ability_Definition {
 					),
 				),
 				'meta'                => array(
+					'acrossai'     => array(
+						'tab_group'       => 'users',
+						'sub_group'       => 'users',
+						'sub_group_label' => __( 'Users', 'acrossai-abilities-manager' ),
+					),
 					'show_in_rest' => true,
 					'mcp'          => array(
 						'public' => false,
@@ -115,6 +117,7 @@ class Update_User extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => true,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -180,7 +183,7 @@ class Update_User extends Ability_Definition {
 
 		// Apply core-field update only if at least one field was supplied.
 		if ( $has_field ) {
-			$result = wp_update_user( $update );
+			$result = wp_update_user( Slash_Input::slash( $update, $input ) );
 
 			if ( is_wp_error( $result ) ) {
 				return array(
@@ -196,7 +199,7 @@ class Update_User extends Ability_Definition {
 		$meta_updated = array();
 		$meta_failed  = array();
 		if ( ! empty( $input['meta'] ) && ( is_array( $input['meta'] ) || is_object( $input['meta'] ) ) ) {
-			$meta_result  = User_Helpers::apply_meta( $user_id, (array) $input['meta'] );
+			$meta_result  = User_Helpers::apply_meta( $user_id, (array) $input['meta'], $input );
 			$meta_updated = $meta_result['updated'];
 			$meta_failed  = $meta_result['failed'];
 		}

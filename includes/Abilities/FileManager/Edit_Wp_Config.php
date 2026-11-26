@@ -11,7 +11,9 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\FileManager;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Audit_Trail;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\File_Mods_Guard;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Wp_Filesystem_Init;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,11 +48,11 @@ class Edit_Wp_Config extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/edit-wp-config',
+			'name' => 'file-manager/edit-wp-config',
 			'args' => array(
 				'label'               => __( 'Edit wp-config.php', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Updates the value of an existing non-sensitive constant in wp-config.php. Protected credential and secret constants cannot be modified.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -66,6 +68,11 @@ class Edit_Wp_Config extends Ability_Definition {
 							'type'        => 'string',
 							'description' => __( 'New string value for the constant.', 'acrossai-abilities-manager' ),
 						),
+						'context'       => array(
+							'type'        => 'string',
+							'maxLength'   => 2000,
+							'description' => __( 'Optional caller-supplied reason for this wp-config edit. Captured in the audit log. Truncated to 500 chars in the persisted entry.', 'acrossai-abilities-manager' ),
+						),
 					),
 					'required'             => array( 'constant_name', 'value' ),
 					'additionalProperties' => false,
@@ -73,15 +80,18 @@ class Edit_Wp_Config extends Ability_Definition {
 				'output_schema'       => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'success' => array( 'type' => 'boolean' ),
-						'message' => array( 'type' => 'string' ),
+						'success'        => array( 'type' => 'boolean' ),
+						'message'        => array( 'type' => 'string' ),
+						'blocked_reason' => array( 'type' => 'string' ),
+						// Feature 094 audit-trail addition.
+						'backup_path'    => array( 'type' => array( 'string', 'null' ) ),
 					),
 					'required'             => array( 'success', 'message' ),
 					'additionalProperties' => false,
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'wp-config',
 						'sub_group_label' => __( 'WP Config', 'acrossai-abilities-manager' ),
 					),
@@ -111,6 +121,11 @@ class Edit_Wp_Config extends Ability_Definition {
 		if ( null !== $blocked ) {
 			return $blocked;
 		}
+		$blocked = Wp_Filesystem_Init::blocked_response();
+		if ( null !== $blocked ) {
+			return $blocked;
+		}
+		$fs = Wp_Filesystem_Init::get();
 
 		$name  = strtoupper( sanitize_text_field( $input['constant_name'] ?? '' ) );
 		$value = $input['value'] ?? '';
@@ -129,7 +144,7 @@ class Edit_Wp_Config extends Ability_Definition {
 			);
 		}
 
-		$config_path = $this->locate_wp_config();
+		$config_path = $this->locate_wp_config( $fs );
 
 		if ( null === $config_path ) {
 			return array(
@@ -138,7 +153,7 @@ class Edit_Wp_Config extends Ability_Definition {
 			);
 		}
 
-		$raw     = file_get_contents( $config_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$raw     = $fs->get_contents( $config_path );
 		$escaped = addslashes( $value );
 		$pattern = "/define\(\s*(['\"])" . preg_quote( $name, '/' ) . "\\1\s*,\s*(?:'[^']*'|\"[^\"]*\"|[^)]+)\s*\)/";
 		$updated = preg_replace( $pattern, "define( '{$name}', '{$escaped}' )", $raw, -1, $count );
@@ -150,32 +165,69 @@ class Edit_Wp_Config extends Ability_Definition {
 			);
 		}
 
-		if ( false === file_put_contents( $config_path, $updated ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		// Feature 094: pre-image backup + audit log.
+		$size_before   = strlen( $raw );
+		$backup_result = Audit_Trail::write_backup( $config_path );
+		$backup_path   = is_string( $backup_result ) ? $backup_result : null;
+		$backup_status = is_string( $backup_result )
+			? 'written'
+			: ( false === $backup_result ? 'failed' : 'disabled' );
+
+		if ( false === $fs->put_contents( $config_path, $updated, FS_CHMOD_FILE ) ) {
+			Audit_Trail::write_log(
+				'EDIT_WP_CONFIG',
+				$config_path,
+				array(
+					'ability_slug'  => 'file-manager/edit-wp-config',
+					'size_before'   => $size_before,
+					'size_after'    => null,
+					'backup_status' => $backup_status,
+					'backup_path'   => $backup_path,
+					'backup_reason' => 'primary write failed',
+					'context'       => (string) ( $input['context'] ?? '' ),
+				)
+			);
 			return array(
-				'success' => false,
-				'message' => __( 'Could not write wp-config.php.', 'acrossai-abilities-manager' ),
+				'success'     => false,
+				'message'     => __( 'Could not write wp-config.php.', 'acrossai-abilities-manager' ),
+				'backup_path' => $backup_path,
 			);
 		}
 
+		Audit_Trail::write_log(
+			'EDIT_WP_CONFIG',
+			$config_path,
+			array(
+				'ability_slug'  => 'file-manager/edit-wp-config',
+				'size_before'   => $size_before,
+				'size_after'    => strlen( $updated ),
+				'backup_status' => $backup_status,
+				'backup_path'   => $backup_path,
+				'context'       => (string) ( $input['context'] ?? '' ),
+			)
+		);
+
 		return array(
-			'success' => true,
+			'success'     => true,
 			/* translators: constant name */
-			'message' => sprintf( __( 'Constant %s updated.', 'acrossai-abilities-manager' ), $name ),
+			'message'     => sprintf( __( 'Constant %s updated.', 'acrossai-abilities-manager' ), $name ),
+			'backup_path' => $backup_path,
 		);
 	}
 
 	/**
-	 * Locate wp config.
+	 * Locate wp config via the initialised filesystem transport.
 	 *
+	 * @param \WP_Filesystem_Base $fs Initialised filesystem transport.
 	 * @return ?string
 	 */
-	private function locate_wp_config(): ?string {
+	private function locate_wp_config( \WP_Filesystem_Base $fs ): ?string {
 		$candidates = array(
 			ABSPATH . 'wp-config.php',
 			dirname( rtrim( ABSPATH, '/' ) ) . '/wp-config.php',
 		);
 		foreach ( $candidates as $path ) {
-			if ( is_file( $path ) ) {
+			if ( $fs->is_file( $path ) ) {
 				return $path;
 			}
 		}

@@ -32,11 +32,11 @@ class Update_Theme extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-theme',
+			'name' => 'themes/update-theme',
 			'args' => array(
 				'label'               => __( 'Update Theme', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Apply the pending update for one or more installed themes. Accepts stylesheet directory names (e.g. "twentytwentyfour") or theme names (resolved via Theme_Helpers). Re-running when no update is available is a no-op.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-themes',
+				'category'            => 'acrossai-themes',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' ) && current_user_can( 'update_themes' );
@@ -85,7 +85,7 @@ class Update_Theme extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'themes',
+						'tab_group'       => 'updates',
 						'sub_group'       => 'lifecycle',
 						'sub_group_label' => __( 'Lifecycle', 'acrossai-abilities-manager' ),
 					),
@@ -100,6 +100,33 @@ class Update_Theme extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * WP Rollback covers what this ability cannot: a chosen version.
+	 *
+	 * Feature 136. This ability only moves a theme forward to a pending update.
+	 *
+	 * `plugin_provides_abilities` is false and that is worth stating rather than omitting: WP
+	 * Rollback registers no abilities of its own — verified by activating it and watching the
+	 * registry stay at 388 — so installing it does nothing for an agent until this plugin's own
+	 * WP Rollback suite is present. A caller told only "install WP Rollback" would otherwise expect
+	 * new tools to appear.
+	 *
+	 * @since  0.0.45
+	 * @return array<int,array<string,scalar>>
+	 */
+	protected function suggested_plugins(): array {
+		return array(
+			array(
+				'slug'                          => 'wp-rollback',
+				'name'                          => 'WP Rollback',
+				'reason'                        => __( 'This applies a pending update and can only move forward. To put a theme back on an earlier version, WP Rollback is the plugin that does it.', 'acrossai-abilities-manager' ),
+				'covers'                        => __( 'Re-versioning an installed plugin or theme to any release WordPress.org publishes. Not core, and not assets hosted elsewhere.', 'acrossai-abilities-manager' ),
+				'plugin_provides_abilities'     => false,
+				'acrossai_provides_integration' => false,
 			),
 		);
 	}

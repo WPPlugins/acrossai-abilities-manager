@@ -2,6 +2,11 @@
 /**
  * Extract_Zip_Backup ability (Feature 041).
  *
+ * TODO(feature-092): migrate to WP_Filesystem. Deferred from Feature 091
+ * because ZipArchive requires direct filesystem access and has no
+ * WP_Filesystem equivalent. Currently native PHP; works reliably only on
+ * FS_METHOD='direct' transports.
+ *
  * @license    GPL-2.0-or-later
  * @package    AcrossAI_Abilities_Manager
  * @subpackage Includes\Abilities\FileManager
@@ -11,6 +16,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\FileManager;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Fs_Roots;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\File_Mods_Guard;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Zip_Target_Resolver;
 
@@ -33,11 +39,11 @@ class Extract_Zip_Backup extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/extract-zip-backup',
+			'name' => 'file-manager/extract-zip-backup',
 			'args' => array(
 				'label'               => __( 'Extract Zip Backup', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Extract a zip archive (already on disk or fetched from a URL) into the resolved target directory. Every entry is checked for path traversal before extraction; DISALLOW_FILE_MODS short-circuits the ability.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -97,7 +103,7 @@ class Extract_Zip_Backup extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'backups',
 						'sub_group_label' => __( 'Backups', 'acrossai-abilities-manager' ),
 					),
@@ -265,11 +271,12 @@ class Extract_Zip_Backup extends Ability_Definition {
 		if ( '' === $rel_path ) {
 			return array( 'error' => __( 'The "source.path" is empty.', 'acrossai-abilities-manager' ) );
 		}
-		$base = rtrim( realpath( ABSPATH ) ?: ABSPATH, '/' );
-		$abs  = realpath( $base . '/' . ltrim( $rel_path, '/' ) );
-		if ( false === $abs || 0 !== strpos( $abs, $base . '/' ) ) {
-			return array( 'error' => __( 'The "source.path" must resolve to a zip file inside ABSPATH.', 'acrossai-abilities-manager' ) );
+		// Feature 135: any WordPress root, not just ABSPATH.
+		$resolved = Fs_Roots::resolve( $rel_path, true );
+		if ( is_wp_error( $resolved ) ) {
+			return array( 'error' => $resolved->get_error_message() );
 		}
+		$abs = $resolved['path'];
 		if ( ! is_file( $abs ) ) {
 			return array( 'error' => __( 'The zip file does not exist at the given "source.path".', 'acrossai-abilities-manager' ) );
 		}

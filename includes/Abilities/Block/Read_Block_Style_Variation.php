@@ -33,11 +33,11 @@ class Read_Block_Style_Variation extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/read-block-style-variation',
+			'name' => 'blocks/read-block-style-variation',
 			'args' => array(
 				'label'               => __( 'Read Block Style Variation', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Reads a Block Style Variation by slug. Defaults to the database; falls back to /styles file defaults. Pass "section" to return only colors / typography / spacing / layout / blockStyles.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -94,7 +94,7 @@ class Read_Block_Style_Variation extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'blocks',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'block-style-variations',
 						'sub_group_label' => __( 'Block Style Variations', 'acrossai-abilities-manager' ),
 					),

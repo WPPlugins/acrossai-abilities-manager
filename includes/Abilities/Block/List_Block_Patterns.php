@@ -37,11 +37,11 @@ class List_Block_Patterns extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/list-block-patterns',
+			'name' => 'blocks/list-block-patterns',
 			'args' => array(
 				'label'               => __( 'List Block Patterns', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Lists block patterns across all storage layers — database (wp_block CPT), theme /patterns folders (child + parent), and plugin /patterns folders. Pass "slug" to find every location that holds a specific pattern (detection step for Update / Delete).', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -100,6 +100,22 @@ class List_Block_Patterns extends Ability_Definition {
 						'idempotent'  => true,
 					),
 				),
+			),
+		);
+	}
+
+	/**
+	 * Feature 095 follow-up — hint that known-slug reads should skip the
+	 * cross-source enumeration.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'   => 'blocks/read-block-pattern',
+				'reason' => __( 'If you already know the pattern slug, a targeted read-block-pattern is far cheaper than enumerating patterns across every source. List is for discovery; read is for retrieval.', 'acrossai-abilities-manager' ),
+				'saves'  => __( '~8x fewer tokens for known-slug reads', 'acrossai-abilities-manager' ),
 			),
 		);
 	}

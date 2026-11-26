@@ -35,11 +35,11 @@ class Get_Maintenance_Mode_Status extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/get-maintenance-mode-status',
+			'name' => 'site-health/get-maintenance-mode-status',
 			'args' => array(
 				'label'               => __( 'Get Maintenance Mode Status', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Report whether the .maintenance marker file exists and, when active, its creation timestamp plus a stale flag matching WordPress core\'s 10-minute threshold.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-site-health',
+				'category'            => 'acrossai-site-health',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -63,7 +63,7 @@ class Get_Maintenance_Mode_Status extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'site-health',
+						'tab_group'       => 'diagnostics',
 						'sub_group'       => 'maintenance',
 						'sub_group_label' => __( 'Maintenance', 'acrossai-abilities-manager' ),
 					),

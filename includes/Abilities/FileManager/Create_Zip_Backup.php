@@ -2,6 +2,11 @@
 /**
  * Create_Zip_Backup ability (Feature 041).
  *
+ * TODO(feature-092): migrate to WP_Filesystem. Deferred from Feature 091
+ * because ZipArchive requires direct filesystem access and has no
+ * WP_Filesystem equivalent. Currently native PHP; works reliably only on
+ * FS_METHOD='direct' transports.
+ *
  * @license    GPL-2.0-or-later
  * @package    AcrossAI_Abilities_Manager
  * @subpackage Includes\Abilities\FileManager
@@ -12,6 +17,7 @@ namespace AcrossAI_Abilities_Manager\Includes\Abilities\FileManager;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Backups_Storage;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\File_Mods_Guard;
 use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Zip_Target_Resolver;
 
 defined( 'ABSPATH' ) || exit;
@@ -32,11 +38,11 @@ class Create_Zip_Backup extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/create-zip-backup',
+			'name' => 'file-manager/create-zip-backup',
 			'args' => array(
 				'label'               => __( 'Create Zip Backup', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Zip a plugin, theme, uploads folder, mu-plugins folder, or an arbitrary path under ABSPATH. The archive is stored under wp-content/uploads/acrossai-backups/ with a random filename; the response returns the download URL, ABSPATH-relative path, size, and SHA-256.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-file-manager',
+				'category'            => 'acrossai-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -51,7 +57,7 @@ class Create_Zip_Backup extends Ability_Definition {
 						),
 						'target'         => array(
 							'type'        => 'string',
-							'description' => __( 'Plugin slug (e.g. "hello-dolly"), theme stylesheet (e.g. "twentytwentyfour"), or path relative to ABSPATH. Ignored for "uploads" and "mu-plugins".', 'acrossai-abilities-manager' ),
+							'description' => __( 'Plugin slug (e.g. "hello-dolly"), theme stylesheet (e.g. "twentytwentyfour"), or path relative to a WordPress directory. Ignored for "uploads" and "mu-plugins".', 'acrossai-abilities-manager' ),
 						),
 						'include_hidden' => array(
 							'type'        => 'boolean',
@@ -78,7 +84,7 @@ class Create_Zip_Backup extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'file-manager',
+						'tab_group'       => 'files',
 						'sub_group'       => 'backups',
 						'sub_group_label' => __( 'Backups', 'acrossai-abilities-manager' ),
 					),
@@ -104,6 +110,17 @@ class Create_Zip_Backup extends Ability_Definition {
 	 * @return array
 	 */
 	public function execute( array $input = array() ): array {
+		// Honour DISALLOW_FILE_MODS the same way every other write-side
+		// file-manager ability does. 'install' context (matches the other
+		// zip-related abilities: Upload_Zip_Backup, Extract_Zip_Backup,
+		// Delete_Zip_Backup) — checks DISALLOW_FILE_MODS only, not
+		// DISALLOW_FILE_EDIT, since creating a backup is not in-place
+		// theme/plugin editing.
+		$blocked = File_Mods_Guard::blocked_response( 'install' );
+		if ( null !== $blocked ) {
+			return $blocked;
+		}
+
 		if ( ! class_exists( '\ZipArchive' ) ) {
 			return array(
 				'success' => false,

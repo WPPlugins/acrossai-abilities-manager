@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Media;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Update_Media extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/update-media',
+			'name' => 'media/update-media',
 			'args' => array(
 				'label'               => __( 'Update Media', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Update an attachment\'s title, caption, description, or alt text via POST /wp/v2/media/{id}.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-media',
+				'category'            => 'acrossai-media',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -46,6 +47,7 @@ class Update_Media extends Ability_Definition {
 						'caption'     => array( 'type' => 'string' ),
 						'description' => array( 'type' => 'string' ),
 						'alt_text'    => array( 'type' => 'string' ),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'id' ),
 					'additionalProperties' => false,
@@ -55,6 +57,10 @@ class Update_Media extends Ability_Definition {
 					'properties'           => array(
 						'success' => array( 'type' => 'boolean' ),
 						'media'   => array( 'type' => 'object' ),
+						'updated' => array(
+							'type'  => 'array',
+							'items' => array( 'type' => 'string' ),
+						),
 						'message' => array( 'type' => 'string' ),
 					),
 					'required'             => array( 'success' ),
@@ -62,7 +68,7 @@ class Update_Media extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'media',
+						'tab_group'       => 'content',
 						'sub_group'       => 'manage',
 						'sub_group_label' => __( 'Manage', 'acrossai-abilities-manager' ),
 					),
@@ -76,6 +82,7 @@ class Update_Media extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => true,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -105,22 +112,26 @@ class Update_Media extends Ability_Definition {
 		}
 
 		$post_data  = array( 'ID' => $id );
+		$updated    = array();
 		$has_change = false;
 		if ( isset( $input['title'] ) ) {
 			$post_data['post_title'] = (string) $input['title'];
+			$updated[]               = 'title';
 			$has_change              = true;
 		}
 		if ( isset( $input['caption'] ) ) {
 			$post_data['post_excerpt'] = (string) $input['caption'];
+			$updated[]                 = 'caption';
 			$has_change                = true;
 		}
 		if ( isset( $input['description'] ) ) {
 			$post_data['post_content'] = (string) $input['description'];
+			$updated[]                 = 'description';
 			$has_change                = true;
 		}
 
 		if ( $has_change ) {
-			$result = wp_update_post( wp_slash( $post_data ), true );
+			$result = wp_update_post( Slash_Input::slash( $post_data, $input ), true );
 			if ( is_wp_error( $result ) || 0 === $result ) {
 				return Media_Formatter::error_from(
 					$result,
@@ -131,13 +142,15 @@ class Update_Media extends Ability_Definition {
 		}
 
 		if ( isset( $input['alt_text'] ) ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( (string) $input['alt_text'] ) );
+			update_post_meta( $id, '_wp_attachment_image_alt', Slash_Input::slash( (string) $input['alt_text'], $input ) );
+			$updated[] = 'alt_text';
 		}
 
-		$updated = get_post( $id );
+		$refreshed = get_post( $id );
 		return array(
 			'success' => true,
-			'media'   => $updated instanceof \WP_Post ? Media_Formatter::to_array( $updated ) : array(),
+			'media'   => $refreshed instanceof \WP_Post ? Media_Formatter::to_array( $refreshed ) : array(),
+			'updated' => $updated,
 			/* translators: %d: attachment ID */
 			'message' => sprintf( __( 'Updated attachment #%d.', 'acrossai-abilities-manager' ), $id ),
 		);

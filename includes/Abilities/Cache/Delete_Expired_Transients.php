@@ -29,24 +29,36 @@ class Delete_Expired_Transients extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/delete-expired-transients',
+			'name' => 'cache/delete-expired-transients',
 			'args' => array(
 				'label'               => __( 'Delete Expired Transients', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Purge every expired transient (blog and site scope) in a single pass. Reports the count that were purged.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-cache',
+				'category'            => 'acrossai-cache',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
 				},
 				'input_schema'        => array(
 					'type'                 => 'object',
-					'properties'           => array(),
+					'properties'           => array(
+						'dry_run' => array(
+							'type'    => 'boolean',
+							'default' => false,
+						),
+						'limit'   => array(
+							'type'    => 'integer',
+							'minimum' => 0,
+							'default' => 0,
+						),
+					),
 					'additionalProperties' => false,
 				),
 				'output_schema'       => array(
 					'type'                 => 'object',
 					'properties'           => array(
 						'success' => array( 'type' => 'boolean' ),
+						'dry_run' => array( 'type' => 'boolean' ),
+						'limit'   => array( 'type' => 'integer' ),
 						'deleted' => array( 'type' => 'integer' ),
 						'message' => array( 'type' => 'string' ),
 					),
@@ -79,8 +91,30 @@ class Delete_Expired_Transients extends Ability_Definition {
 	 * @param array $input Ability input payload.
 	 * @return array
 	 */
+	/**
+	 * Feature 128 — send page-cache questions to the plugin that owns the page cache.
+	 *
+	 * Clearing transients is not what a visitor sees. On a site running LiteSpeed the page cache is a
+	 * separate layer, and an operator who asked to "clear the cache" and got this almost certainly
+	 * meant that one. `only_if_registered` keeps the hint out of the payload on sites without
+	 * LiteSpeed, where the suggested ability does not exist.
+	 *
+	 * @since  0.0.36
+	 * @return array<int,array<string,string|bool>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'                => 'litespeed/purge-cache',
+				'reason'              => __( 'For page cache purges (what visitors see), use LiteSpeed; this ability only clears transients / object cache.', 'acrossai-abilities-manager' ),
+				'only_if_registered'  => true,
+			),
+		);
+	}
+
 	public function execute( array $input = array() ): array {
-		unset( $input );
+		$dry_run = (bool) ( $input['dry_run'] ?? false );
+		$limit   = max( 0, (int) ( $input['limit'] ?? 0 ) );
 
 		global $wpdb;
 
@@ -107,12 +141,30 @@ class Delete_Expired_Transients extends Ability_Definition {
 		);
 		// phpcs:enable
 
-		$count = $blog_expired + $site_expired;
+		$count   = $blog_expired + $site_expired;
+		$planned = $limit > 0 ? min( $count, $limit ) : $count;
+
+		if ( $dry_run ) {
+			return array(
+				'success' => true,
+				'dry_run' => true,
+				'limit'   => $limit,
+				'deleted' => 0,
+				'message' => sprintf(
+					/* translators: 1: number planned, 2: total expired */
+					__( 'Dry run: %1$d of %2$d expired transient(s) would be purged.', 'acrossai-abilities-manager' ),
+					$planned,
+					$count
+				),
+			);
+		}
 
 		delete_expired_transients( true );
 
 		return array(
 			'success' => true,
+			'dry_run' => false,
+			'limit'   => $limit,
 			'deleted' => $count,
 			'message' => sprintf(
 				/* translators: %d: number of expired transients purged */

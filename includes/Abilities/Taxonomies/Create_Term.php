@@ -11,6 +11,7 @@
 namespace AcrossAI_Abilities_Manager\Includes\Abilities\Taxonomies;
 
 use AcrossAI_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
+use AcrossAI_Abilities_Manager\Includes\Abilities\Utilities\Slash_Input;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,11 +27,11 @@ class Create_Term extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/create-term',
+			'name' => 'taxonomies/create-term',
 			'args' => array(
 				'label'               => __( 'Create Term', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Create a term in a taxonomy via POST /wp/v2/{rest_base}.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-taxonomies',
+				'category'            => 'acrossai-taxonomies',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -46,6 +47,7 @@ class Create_Term extends Ability_Definition {
 							'type'    => 'integer',
 							'default' => 0,
 						),
+						'apply_wp_slash' => Slash_Input::schema_fragment()['apply_wp_slash'],
 					),
 					'required'             => array( 'taxonomy', 'name' ),
 					'additionalProperties' => false,
@@ -62,7 +64,7 @@ class Create_Term extends Ability_Definition {
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'core',
+						'tab_group'       => 'content',
 						'sub_group'       => 'terms',
 						'sub_group_label' => __( 'Terms', 'acrossai-abilities-manager' ),
 					),
@@ -76,6 +78,7 @@ class Create_Term extends Ability_Definition {
 						'destructive' => false,
 						'idempotent'  => false,
 					),
+					'input_flags'  => Slash_Input::meta_flags(),
 				),
 			),
 		);
@@ -116,7 +119,7 @@ class Create_Term extends Ability_Definition {
 			$args['parent'] = (int) $input['parent'];
 		}
 
-		$result = wp_insert_term( wp_slash( $name ), $taxonomy, wp_slash( $args ) );
+		$result = wp_insert_term( Slash_Input::slash( $name, $input ), $taxonomy, Slash_Input::slash( $args, $input ) );
 		if ( is_wp_error( $result ) ) {
 			return Term_Formatter::error_from( $result, __( 'Could not create term.', 'acrossai-abilities-manager' ) );
 		}

@@ -5,6 +5,51 @@ All notable changes to `acrossai-co/main-menu` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.38] - 2026-11-03
+
+### Added
+- **The AcrossAI submenu now has one deliberate order, declared in one place.** Five repositories register pages under this parent — this package, the Abilities Manager, the MCP Manager, AcrossAI Pro, and Freemius on Pro's behalf — and each picked an `admin_menu` priority in isolation. The order a site ended up with was an accident of which numbers happened to be chosen and which plugins happened to be active, and no file stated the intent. `MenuRegistrar::enforce_order()` now does, at priority 1100:
+
+  AcrossAI, Connect, MCP, Abilities, Integrations, Fleet, Settings, Logs, Notices, Troubleshoot, Pro, Consultations.
+
+- **`acrossai_menu_order` filter.** The list above is filterable, so a site or a later plugin can change the order without a release here.
+
+### Changed
+- **Entries this package has never heard of are kept, not dropped.** Anything not named in the list keeps its relative order and follows the named entries. A plugin that did not exist when the list was written must not lose its page because of that.
+- **The hidden Add-ons row now has a job.** It is placed immediately before Pro because AcrossAI Pro's Freemius grouping runs at `PHP_INT_MAX` — after this — and re-inserts the account page directly after Add-ons. Putting the anchor in the right place means the two passes agree instead of arguing. The row itself stays hidden by CSS, as it has since 0.0.36.
+
+### Notes
+- Priority 1100 is deliberate: after every page is registered (Consultations at 1010 is the latest) and before `PHP_INT_MAX`.
+- Pages registered as a full `admin.php?…` URL rather than a bare slug — Quick Connect is the only one today — are matched by substring. Exact matches are resolved across the whole list first, so `acrossai_mcp_manager` cannot claim the Quick Connect URL that contains it.
+
+## [0.0.37] - 2026-10-26
+
+### Changed
+- **Consultations page now links to `https://acrossai.co/consultations/` instead of Calendly.** The call-to-action no longer points at `calendly.com`; it opens the AcrossAI consultations page in a new tab. The button label is now "Book a free consultation" and the `CALENDLY_URL` constant is renamed `CONSULTATIONS_URL`. No third-party booking widget, iframe or script was (or is) loaded inside wp-admin — this is purely a change of destination for the existing external link.
+
+## [0.0.36] - 2026-10-21
+
+### Changed
+- **The Add-ons sidebar row is now hidden always, not just when the list is empty.** 0.0.35's condition could never be met in practice: the list is seeded from `AddonsPageRenderer::ADDONS`, a hardcoded catalogue of the AcrossAI plugins, and the only filter registered against `acrossai_addons` anywhere removes a single entry. So `empty()` never returned true on a real site and the row always showed — the opposite of what that release intended.
+
+  The emptiness test was borrowed from the Notices row, where it is meaningful because notices genuinely come and go. A static catalogue of three sibling plugins is not that. The row was useful while the add-on list was expected to grow; with three plugins it is not worth a permanent sidebar entry.
+- **The page itself is unchanged and still routable.** `admin.php?page=acrossai-addons` renders exactly as before, so existing links keep working — only the sidebar `<li>` is collapsed. `remove_submenu_page()` is still avoided for the reason given in 0.0.31: it desyncs `get_admin_page_parent()` / `$_registered_pages` and breaks access to the page.
+- **The inline style's id is now `acrossai-hide-addons`** (was `acrossai-hide-empty-addons`), since it is no longer about emptiness. Anyone overriding it by id needs the new value; the Notices id is untouched.
+
+## [0.0.35] - 2026-10-21
+
+### Changed
+- **Add-ons sidebar row is hidden via CSS when the add-ons list is empty.** Mirrors the Notices behaviour from 0.0.31: `register_addons_submenu()` always registers the page (so `admin.php?page=acrossai-addons` stays routable — `remove_submenu_page()` would desync `get_admin_page_parent()` / `$_registered_pages` and break access), and when `acrossai_addons` leaves no entries it prints a scoped inline `<style>` on `admin_head` collapsing the sidebar `<li>`.
+- **`MenuRegistrar` gains `print_addons_hide_css()`** (the `admin_head` callback); the shared rule is now emitted by a private `print_submenu_hide_css()` helper that `print_notices_hide_css()` also uses. No behaviour change for Notices and no removals from the public API.
+- **`AddonsPageRenderer::render()` renders an empty state** ("No add-ons are available right now.") instead of an empty grid when the filtered list is empty.
+
+## [0.0.34] - 2026-10-07
+
+### Changed
+- **`automattic/jetpack-autoloader` constraint bumped from `^5.0` to `^6.0`.** Consumer plugins must widen their own root constraint to `^6.0` and run `composer update automattic/jetpack-autoloader`, since Composer resolves a single version for the whole dependency tree. No code changes required — the autoloader still generates `vendor/autoload_packages.php`.
+- **`docs/upgrade-notes.md` rewritten for v6** (heading, constraint snippet, rationale). The stale "v5 requires PHP ≥ 7.4 / WordPress 5.6+" compatibility claims were replaced with this package's own PHP ≥ 8.1 requirement and a note that all plugins shipping the package should be updated together.
+- **README requirement line** now states `automattic/jetpack-autoloader: ^6.0`.
+
 ## [0.0.33] - 2026-08-10
 
 ### Changed
@@ -231,32 +276,40 @@ WordPress.org detailed plugin guideline #8 forbids "installing plugins/themes/ad
 ### Added
 - Initial release: `AcrossAI` parent menu and shared Settings page.
 
-[0.0.29]: https://github.com/acrossai-co/main-menu/compare/0.0.28...0.0.29
-[0.0.28]: https://github.com/acrossai-co/main-menu/compare/0.0.27...0.0.28
-[0.0.27]: https://github.com/acrossai-co/main-menu/compare/0.0.26...0.0.27
-[0.0.26]: https://github.com/acrossai-co/main-menu/compare/0.0.25...0.0.26
-[0.0.25]: https://github.com/acrossai-co/main-menu/compare/0.0.24...0.0.25
-[0.0.24]: https://github.com/acrossai-co/main-menu/compare/0.0.23...0.0.24
-[0.0.23]: https://github.com/acrossai-co/main-menu/compare/0.0.22...0.0.23
-[0.0.22]: https://github.com/acrossai-co/main-menu/compare/0.0.21...0.0.22
-[0.0.21]: https://github.com/acrossai-co/main-menu/compare/0.0.20...0.0.21
-[0.0.20]: https://github.com/acrossai-co/main-menu/compare/0.0.19...0.0.20
-[0.0.19]: https://github.com/acrossai-co/main-menu/compare/0.0.18...0.0.19
-[0.0.18]: https://github.com/acrossai-co/main-menu/compare/0.0.17...0.0.18
-[0.0.17]: https://github.com/acrossai-co/main-menu/compare/0.0.16...0.0.17
-[0.0.16]: https://github.com/acrossai-co/main-menu/compare/0.0.15...0.0.16
-[0.0.15]: https://github.com/acrossai-co/main-menu/compare/0.0.14...0.0.15
-[0.0.14]: https://github.com/acrossai-co/main-menu/compare/0.0.13...0.0.14
-[0.0.13]: https://github.com/acrossai-co/main-menu/compare/0.0.12...0.0.13
-[0.0.12]: https://github.com/acrossai-co/main-menu/compare/0.0.11...0.0.12
-[0.0.11]: https://github.com/acrossai-co/main-menu/compare/0.0.10...0.0.11
-[0.0.10]: https://github.com/acrossai-co/main-menu/compare/0.0.9...0.0.10
-[0.0.9]: https://github.com/acrossai-co/main-menu/compare/0.0.8...0.0.9
-[0.0.8]: https://github.com/acrossai-co/main-menu/compare/0.0.7...0.0.8
-[0.0.7]: https://github.com/acrossai-co/main-menu/compare/0.0.6...0.0.7
-[0.0.6]: https://github.com/acrossai-co/main-menu/compare/0.0.5...0.0.6
-[0.0.5]: https://github.com/acrossai-co/main-menu/compare/0.0.4...0.0.5
-[0.0.4]: https://github.com/acrossai-co/main-menu/compare/0.0.3...0.0.4
-[0.0.3]: https://github.com/acrossai-co/main-menu/compare/0.0.2...0.0.3
-[0.0.2]: https://github.com/acrossai-co/main-menu/compare/0.0.1...0.0.2
-[0.0.1]: https://github.com/acrossai-co/main-menu/releases/tag/0.0.1
+[0.0.37]: https://github.com/acrossaico/main-menu/compare/0.0.36...0.0.37
+[0.0.36]: https://github.com/acrossaico/main-menu/compare/0.0.35...0.0.36
+[0.0.35]: https://github.com/acrossaico/main-menu/compare/0.0.34...0.0.35
+[0.0.34]: https://github.com/acrossaico/main-menu/compare/0.0.33...0.0.34
+[0.0.33]: https://github.com/acrossaico/main-menu/compare/0.0.32...0.0.33
+[0.0.32]: https://github.com/acrossaico/main-menu/compare/0.0.31...0.0.32
+[0.0.31]: https://github.com/acrossaico/main-menu/compare/0.0.30...0.0.31
+[0.0.30]: https://github.com/acrossaico/main-menu/compare/0.0.29...0.0.30
+[0.0.29]: https://github.com/acrossaico/main-menu/compare/0.0.28...0.0.29
+[0.0.28]: https://github.com/acrossaico/main-menu/compare/0.0.27...0.0.28
+[0.0.27]: https://github.com/acrossaico/main-menu/compare/0.0.26...0.0.27
+[0.0.26]: https://github.com/acrossaico/main-menu/compare/0.0.25...0.0.26
+[0.0.25]: https://github.com/acrossaico/main-menu/compare/0.0.24...0.0.25
+[0.0.24]: https://github.com/acrossaico/main-menu/compare/0.0.23...0.0.24
+[0.0.23]: https://github.com/acrossaico/main-menu/compare/0.0.22...0.0.23
+[0.0.22]: https://github.com/acrossaico/main-menu/compare/0.0.21...0.0.22
+[0.0.21]: https://github.com/acrossaico/main-menu/compare/0.0.20...0.0.21
+[0.0.20]: https://github.com/acrossaico/main-menu/compare/0.0.19...0.0.20
+[0.0.19]: https://github.com/acrossaico/main-menu/compare/0.0.18...0.0.19
+[0.0.18]: https://github.com/acrossaico/main-menu/compare/0.0.17...0.0.18
+[0.0.17]: https://github.com/acrossaico/main-menu/compare/0.0.16...0.0.17
+[0.0.16]: https://github.com/acrossaico/main-menu/compare/0.0.15...0.0.16
+[0.0.15]: https://github.com/acrossaico/main-menu/compare/0.0.14...0.0.15
+[0.0.14]: https://github.com/acrossaico/main-menu/compare/0.0.13...0.0.14
+[0.0.13]: https://github.com/acrossaico/main-menu/compare/0.0.12...0.0.13
+[0.0.12]: https://github.com/acrossaico/main-menu/compare/0.0.11...0.0.12
+[0.0.11]: https://github.com/acrossaico/main-menu/compare/0.0.10...0.0.11
+[0.0.10]: https://github.com/acrossaico/main-menu/compare/0.0.9...0.0.10
+[0.0.9]: https://github.com/acrossaico/main-menu/compare/0.0.8...0.0.9
+[0.0.8]: https://github.com/acrossaico/main-menu/compare/0.0.7...0.0.8
+[0.0.7]: https://github.com/acrossaico/main-menu/compare/0.0.6...0.0.7
+[0.0.6]: https://github.com/acrossaico/main-menu/compare/0.0.5...0.0.6
+[0.0.5]: https://github.com/acrossaico/main-menu/compare/0.0.4...0.0.5
+[0.0.4]: https://github.com/acrossaico/main-menu/compare/0.0.3...0.0.4
+[0.0.3]: https://github.com/acrossaico/main-menu/compare/0.0.2...0.0.3
+[0.0.2]: https://github.com/acrossaico/main-menu/compare/0.0.1...0.0.2
+[0.0.1]: https://github.com/acrossaico/main-menu/releases/tag/0.0.1

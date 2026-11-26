@@ -138,7 +138,9 @@
 
 namespace AcrossAI_Abilities_Manager\Includes\Modules\Library\Integrations;
 
-use AcrossAI_Abilities_Manager\Includes\Modules\Library\AcrossAI_Ability_Library_Config;
+use AcrossAI_Abilities_Manager\Includes\Modules\Library\AcrossAI_Integration_Settings;
+
+use AcrossAI_Abilities_Manager\Includes\Utilities\AcrossAI_Key_Sanitizer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -150,20 +152,126 @@ defined( 'ABSPATH' ) || exit;
 abstract class AcrossAI_Integration_Ability_Base {
 
 	/**
-	 * Register the two hook callbacks the base class owns.
+	 * Register the hook callbacks the base class owns.
+	 *
+	 * The enable hook is asked for rather than hardcoded because hosts read their gate at different
+	 * times. ACF reads its setting at `acf/init`, well after `plugins_loaded`, so P20 is comfortable.
+	 * A host whose packages read the gate while they load needs the filter in place sooner — see
+	 * {@see self::enable_hook()}.
 	 *
 	 * @since 0.1.0
 	 */
 	public function __construct() {
-		add_action( 'plugins_loaded', array( $this, 'maybe_enable' ), 20 );
+		list( $hook, $priority ) = $this->enable_hook();
+
+		add_action( (string) $hook, array( $this, 'maybe_enable' ), (int) $priority );
 		add_filter( 'acrossai_abilities_api_init', array( $this, 'push_definition' ), 10 );
+
+		// Declared per integration rather than listed in a constant elsewhere, so an integration that
+		// must not start on says so in its own file. Read by
+		// `AcrossAI_Integration_Default_Opt_Ins`, which seeds a stored value — NOT by
+		// `AcrossAI_Integration_Settings::is_enabled()`, where absent still means off.
+		add_filter( 'acrossai_integration_seeds_enabled', array( $this, 'declare_seeds_enabled' ), 10, 2 );
+	}
+
+	/**
+	 * Hook and priority on which {@see self::maybe_enable()} runs.
+	 *
+	 * Override when the host reads its own gate earlier than `plugins_loaded` P20. The gate must be
+	 * in place before the host asks, and a host that asks during its own load will have asked
+	 * already by P20 — the switch then appears to work while doing nothing.
+	 *
+	 * @since  0.0.42
+	 * @return array{0: string, 1: int}
+	 */
+	protected function enable_hook(): array {
+		return array( 'plugins_loaded', 20 );
+	}
+
+	/**
+	 * Whether this integration should be seeded switched ON for a site that has never been asked.
+	 *
+	 * On by default: an integration's abilities are expected to work once its plugin is present, and
+	 * the switch exists so an operator can take them away rather than having to grant them.
+	 *
+	 * Return `false` where switching on also switches on a third-party feature the site owner has
+	 * not asked for. Our own abilities for a host are ours to enable; the host's own are not, and an
+	 * opt-in that seeds itself on is not an opt-in.
+	 *
+	 * This decides only the seed. Once a value is stored — by the seed or by someone using the
+	 * screen — it is what counts, and this is never consulted again for that slug.
+	 *
+	 * @since  0.0.42
+	 * @return bool
+	 */
+	protected function seeds_enabled(): bool {
+		return true;
+	}
+
+	/**
+	 * Filter callback publishing {@see self::seeds_enabled()} for this integration's slug.
+	 *
+	 * @since  0.0.42
+	 * @param  mixed  $seeds Decision so far.
+	 * @param  string $slug  Integration slug being asked about.
+	 * @return mixed
+	 */
+	public function declare_seeds_enabled( $seeds, $slug = '' ) {
+		if ( (string) $slug !== $this->slug() ) {
+			return $seeds;
+		}
+
+		return $this->seeds_enabled();
+	}
+
+	/**
+	 * Satisfy a host that gates on an option rather than on a filter.
+	 *
+	 * Short-circuits `get_option()` through `pre_option_{$option}` instead of writing the value.
+	 * Two reasons that matters: the host's own stored setting is left exactly as the site owner left
+	 * it, so switching our row back off restores their choice rather than ours; and nothing we do
+	 * here survives this plugin being deactivated.
+	 *
+	 * **Unused since 0.0.42, and think hard before reaching for it.** It is defensible for a host
+	 * option with no user interface — an internal flag, where no one has expressed a preference for
+	 * us to override. It is the wrong instrument for an option the host SURFACES IN ITS OWN
+	 * SETTINGS SCREEN, because that value is the site owner's saved answer rather than an extension
+	 * point.
+	 *
+	 * Elementor is the case that proved it. `elementor_mcp_enabled` is shown at
+	 * Elementor → Elementor MCP, and forcing it left that screen displaying a switch nobody had
+	 * set, turned on site-wide MCP exposure Elementor ships off, and made this plugin's own
+	 * transport detector report Elementor MCP "active" on the strength of our own filter — a
+	 * self-fulfilling answer. See
+	 * {@see \AcrossAI_Abilities_Manager\Includes\Abilities\Integrations\Elementor_Opt_In},
+	 * which now calls the host's public registration method instead and leaves the option alone.
+	 *
+	 * Before using this, look for a public method or a published filter on the host. There usually
+	 * is one, and it is always the better answer: it asks for the behaviour you want rather than
+	 * lying to the host about its own configuration.
+	 *
+	 * @since  0.0.42
+	 * @param  string $option Option name the host reads.
+	 * @return void
+	 */
+	protected function force_option_true( string $option ): void {
+		if ( '' === $option ) {
+			return;
+		}
+
+		add_filter(
+			'pre_option_' . $option,
+			static function () {
+				return true;
+			}
+		);
 	}
 
 	/**
 	 * Sanitized identifier for this integration.
 	 *
 	 * Used as BOTH the Library category slug AND the tab_group. Must survive
-	 * AcrossAI_Ability_Library_Config::sanitize_key_field() unchanged for the
+	 * AcrossAI_Key_Sanitizer::key() unchanged for the
 	 * integration to render.
 	 *
 	 * @since  0.1.0
@@ -246,7 +354,7 @@ abstract class AcrossAI_Integration_Ability_Base {
 			return;
 		}
 
-		if ( ! AcrossAI_Ability_Library_Config::is_integration_enabled( $this->slug() ) ) {
+		if ( ! AcrossAI_Integration_Settings::is_enabled( $this->slug() ) ) {
 			return;
 		}
 
@@ -317,7 +425,7 @@ abstract class AcrossAI_Integration_Ability_Base {
 			return $definitions;
 		}
 
-		$slug     = AcrossAI_Ability_Library_Config::sanitize_key_field( $this->slug() );
+		$slug     = AcrossAI_Key_Sanitizer::key( $this->slug() );
 		$label    = $this->label();
 		$fail_msg = __( 'This is a display-only integration row and cannot be executed directly.', 'acrossai-abilities-manager' );
 

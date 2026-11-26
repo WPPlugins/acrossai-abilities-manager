@@ -37,11 +37,11 @@ class Create_Block_Template extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/create-block-template',
+			'name' => 'blocks/create-block-template',
 			'args' => array(
 				'label'               => __( 'Create Block Template', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Creates a block template. Defaults to the database (wp_template). Pass source=child_theme to write to the child theme\'s /templates dir, source=theme (with theme_slug) to write to a specific theme folder, or source=plugin (with plugin_slug) to write to a plugin\'s /templates dir.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-block',
+				'category'            => 'acrossai-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -79,6 +79,11 @@ class Create_Block_Template extends Ability_Definition {
 							'enum'    => array( 'publish', 'draft', 'private', 'pending' ),
 							'default' => 'publish',
 						),
+						'return_content' => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'When true, the response includes the saved template.content field. Default false: the large block markup is stripped and content_bytes is returned instead, so a small edit does not echo the whole template body back through the tunnel.', 'acrossai-abilities-manager' ),
+						),
 					),
 					'required'             => array( 'slug', 'content' ),
 					'additionalProperties' => false,
@@ -86,18 +91,19 @@ class Create_Block_Template extends Ability_Definition {
 				'output_schema'       => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'success'   => array( 'type' => 'boolean' ),
-						'template'  => array( 'type' => 'object' ),
-						'warnings'  => array( 'type' => 'array' ),
-						'locations' => array( 'type' => 'array' ),
-						'message'   => array( 'type' => 'string' ),
+						'success'       => array( 'type' => 'boolean' ),
+						'template'      => array( 'type' => 'object' ),
+						'content_bytes' => array( 'type' => 'integer' ),
+						'warnings'      => array( 'type' => 'array' ),
+						'locations'     => array( 'type' => 'array' ),
+						'message'       => array( 'type' => 'string' ),
 					),
 					'required'             => array( 'success' ),
 					'additionalProperties' => false,
 				),
 				'meta'                => array(
 					'acrossai'     => array(
-						'tab_group'       => 'blocks',
+						'tab_group'       => 'appearance',
 						'sub_group'       => 'templates',
 						'sub_group_label' => __( 'Templates', 'acrossai-abilities-manager' ),
 					),
@@ -209,16 +215,24 @@ class Create_Block_Template extends Ability_Definition {
 			$warnings[] = __( 'On multisite, this DB template is scoped to the current site only.', 'acrossai-abilities-manager' );
 		}
 
+		$content_bytes  = $post ? strlen( (string) $post->post_content ) : 0;
+		$return_content = ! empty( $input['return_content'] );
+		$row            = $post ? Template_Db::to_row( $post ) : array(
+			'source'  => 'db',
+			'slug'    => $slug,
+			'post_id' => (int) $result,
+		);
+		if ( ! $return_content ) {
+			unset( $row['content'] );
+		}
+
 		return array(
-			'success'  => true,
+			'success'       => true,
 			/* translators: %s: slug */
-			'message'  => sprintf( __( 'Created DB template "%s".', 'acrossai-abilities-manager' ), $slug ),
-			'template' => $post ? Template_Db::to_row( $post ) : array(
-				'source'  => 'db',
-				'slug'    => $slug,
-				'post_id' => (int) $result,
-			),
-			'warnings' => $warnings,
+			'message'       => sprintf( __( 'Created DB template "%s".', 'acrossai-abilities-manager' ), $slug ),
+			'template'      => $row,
+			'content_bytes' => $content_bytes,
+			'warnings'      => $warnings,
 		);
 	}
 

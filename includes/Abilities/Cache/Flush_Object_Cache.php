@@ -26,11 +26,11 @@ class Flush_Object_Cache extends Ability_Definition {
 	 */
 	protected function ability(): array {
 		return array(
-			'name' => 'acrossai/flush-object-cache',
+			'name' => 'cache/flush-object-cache',
 			'args' => array(
 				'label'               => __( 'Flush Object Cache', 'acrossai-abilities-manager' ),
 				'description'         => __( 'Flushes the entire WordPress object cache via wp_cache_flush(). Useful after data changes when stale cached values may be served.', 'acrossai-abilities-manager' ),
-				'category'            => 'acrossai-abilities-manager-cache',
+				'category'            => 'acrossai-cache',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
 					return current_user_can( 'manage_options' );
@@ -75,6 +75,27 @@ class Flush_Object_Cache extends Ability_Definition {
 	 * @param array $input Ability input payload.
 	 * @return array
 	 */
+	/**
+	 * Feature 128 — send page-cache questions to the plugin that owns the page cache.
+	 *
+	 * Clearing the object cache is not what a visitor sees. On a site running LiteSpeed the page cache is a
+	 * separate layer, and an operator who asked to "clear the cache" and got this almost certainly
+	 * meant that one. `only_if_registered` keeps the hint out of the payload on sites without
+	 * LiteSpeed, where the suggested ability does not exist.
+	 *
+	 * @since  0.0.36
+	 * @return array<int,array<string,string|bool>>
+	 */
+	protected function suggested_abilities(): array {
+		return array(
+			array(
+				'slug'                => 'litespeed/purge-cache',
+				'reason'              => __( 'For page cache purges (what visitors see), use LiteSpeed; this ability only clears transients / object cache.', 'acrossai-abilities-manager' ),
+				'only_if_registered'  => true,
+			),
+		);
+	}
+
 	public function execute( array $input = array() ): array {
 		$ok = wp_cache_flush();
 		return array(
